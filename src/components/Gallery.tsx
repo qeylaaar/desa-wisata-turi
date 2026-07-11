@@ -133,7 +133,8 @@ export default function Gallery() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeLightbox}
-            className="fixed inset-0 bg-black/90 z-[999] flex items-center justify-center p-6"
+            className="fixed inset-0 z-999 flex items-center justify-center p-6 backdrop-blur-sm"
+            style={{ background: "rgba(18, 46, 16, 0.88)" }}
           >
 
             <button
