@@ -17,6 +17,8 @@ export default function Activities() {
             Hal Seru yang Bisa Dilakukan
           </h2>
 
+          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
+
           <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
             Berbagai aktivitas menarik telah disiapkan untuk
             melengkapi pengalaman wisata Anda bersama

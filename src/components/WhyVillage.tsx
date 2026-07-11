@@ -44,6 +44,8 @@ export default function WhyVillage() {
             Pengalaman Wisata yang Berbeda
           </h2>
 
+          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
+
           <p className="text-gray-500 mt-5 max-w-2xl mx-auto">
             Desa wisata menghadirkan perpaduan alam,
             budaya, edukasi, dan keramahan masyarakat

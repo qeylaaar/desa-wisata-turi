@@ -22,6 +22,8 @@ export default function Contact() {
             Rencanakan Kunjunganmu
           </h2>
 
+          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
+
           <p className="text-gray-500 mt-5 max-w-2xl mx-auto">
             Tim pengelola Desa Wisata siap membantu informasi
             mengenai paket wisata, reservasi, maupun kegiatan desa.

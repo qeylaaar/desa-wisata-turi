@@ -44,6 +44,8 @@ export default function Testimonials() {
             Apa Kata Pengunjung?
           </h2>
 
+          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
+
           <p className="mt-5 text-gray-500">
             Pengalaman mereka menjadi motivasi kami
             untuk terus menghadirkan pelayanan terbaik.

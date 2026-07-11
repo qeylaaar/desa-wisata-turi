@@ -92,11 +92,12 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 text-white transition-all duration-500 ${
-        scrolled
-          ? "bg-black/70 backdrop-blur-md shadow-lg"
-          : "bg-black/30 backdrop-blur-md"
-      }`}
+      style={{
+        background: scrolled
+          ? "rgba(88, 175, 73, 0.85)"
+          : "rgba(88, 175, 73, 0.45)",
+      }}
+      className="fixed top-0 left-0 w-full z-50 text-white transition-all duration-500 backdrop-blur-md shadow-sm"
     >
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
 

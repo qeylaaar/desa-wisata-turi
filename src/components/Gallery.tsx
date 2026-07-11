@@ -54,6 +54,8 @@ export default function Gallery() {
             Momen di Desa Wisata
           </h2>
 
+          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
+
           <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
             Kumpulan dokumentasi keindahan alam, budaya, dan
             keseruan aktivitas para pengunjung selama berada
