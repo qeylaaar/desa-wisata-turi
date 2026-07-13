@@ -1,17 +1,17 @@
 import { useState } from "react";
+import LoadingScreen from "./components/LoadingScreen";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Stats from "./components/Stats";
 import WhyVillage from "./components/WhyVillage";
 import Destinations from "./components/Destinations";
-import Testimonials from "./components/Testimonials";
 import Packages from "./components/Packages";
 import Activities from "./components/Activities";
 import Gallery from "./components/Gallery";
+import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
-import LoadingScreen from "./components/LoadingScreen";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -25,8 +25,8 @@ function App() {
       <Stats />
       <WhyVillage />
       <Destinations />
-      <Packages />
       <Activities />
+      <Packages />
       <Gallery />
       <Testimonials />
       <Contact />

@@ -1,34 +1,39 @@
 import {
-  Trees,
-  Users,
-  Store,
-  Star,
+  Tent,
+  MapPin,
+  Wallet,
+  CalendarDays,
 } from "lucide-react";
+
+// Fakta singkat ini disusun hanya dari info yang benar-benar bisa
+// dikonfirmasi (bio Instagram resmi, Google Maps, dokumentasi foto).
+// Sengaja tidak ada angka "jumlah pengunjung" atau "jumlah UMKM" karena
+// Widuri tidak mempublikasikan data tersebut di manapun.
 
 const stats = [
   {
-    icon: Trees,
-    value: "15+",
-    title: "Destinasi Wisata",
-    desc: "Wisata alam, budaya, dan edukasi.",
+    icon: Tent,
+    value: "6+",
+    title: "Aktivitas Tersedia",
+    desc: "Camping, tracking sungai, outbound, kemah pramuka, makrab & wedding.",
   },
   {
-    icon: Users,
-    value: "25.000+",
-    title: "Pengunjung",
-    desc: "Wisatawan lokal maupun mancanegara.",
+    icon: MapPin,
+    value: "Kaki Merapi",
+    title: "Lokasi",
+    desc: "Donokerto, Kapanewon Turi, Kabupaten Sleman, DI Yogyakarta.",
   },
   {
-    icon: Store,
-    value: "40+",
-    title: "UMKM Lokal",
-    desc: "Kuliner, kerajinan, dan produk khas desa.",
+    icon: Wallet,
+    value: "Gratis",
+    title: "Masuk Embung Kaliaji",
+    desc: "Tanpa biaya tiket masuk untuk menikmati Embung Kaliaji.",
   },
   {
-    icon: Star,
-    value: "4.9",
-    title: "Rating Pengunjung",
-    desc: "Berdasarkan 94 ulasan di Google Maps.",
+    icon: CalendarDays,
+    value: "2012",
+    title: "Embung Dibangun",
+    desc: "Embung Kaliaji dibangun sejak tahun 2012.",
   },
 ];
 
@@ -54,7 +59,7 @@ export default function Stats() {
                   />
                 </div>
 
-                <h2 className="text-4xl font-bold mt-6">
+                <h2 className="text-3xl font-bold mt-6">
                   {item.value}
                 </h2>
 

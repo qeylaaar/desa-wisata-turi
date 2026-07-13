@@ -1,61 +1,80 @@
+import campingGround from "../assets/photos/camping-ground-siang.webp";
+import trackingSungai from "../assets/photos/tracking-sungai-rombongan.webp";
+import malamKebersamaan from "../assets/photos/malam-kebersamaan-peserta.webp";
+import apiUnggunKemah from "../assets/photos/api-unggun-kemah-pramuka.webp";
+import kafePerahu from "../assets/photos/kafe-perahu-malam.webp";
+import tariTradisional from "../assets/photos/tari-tradisional-malam.webp";
+
+// Daftar aktivitas ini disusun berdasarkan info resmi dari bio Instagram
+// @wisatadusunturi ("Kemah Pramuka - Outbound - Weeding - Camping - Makrab -
+// Tracking Sungai - dll") ditambah dokumentasi foto asli yang tersedia.
+// Durasi/level bersifat estimasi umum karena Widuri tidak mempublikasikan
+// rate card baku — selalu konfirmasi detail ke pengelola via WhatsApp.
+
 export const activities = [
   {
     id: 1,
-    title: "Tracking Bukit",
-    duration: "2 Jam",
-    level: "Mudah",
-    icon: "🥾",
+    title: "Camping",
+    duration: "1 Malam",
+    level: "Semua Usia",
+    icon: "🏕️",
+    image: campingGround,
     description:
-      "Menjelajahi jalur perbukitan dengan panorama matahari terbit yang memukau.",
+      "Menginap di area camping ground Widuri dengan tenda sendiri atau sewa, di alam terbuka kaki Gunung Merapi.",
   },
 
   {
     id: 2,
-    title: "Workshop Batik",
-    duration: "3 Jam",
-    level: "Semua Usia",
-    icon: "🎨",
+    title: "Tracking Sungai",
+    duration: "Fleksibel",
+    level: "Perlu Fisik Cukup",
+    icon: "🥾",
+    image: trackingSungai,
     description:
-      "Belajar membatik bersama pengrajin lokal dan membawa pulang hasil karya sendiri.",
+      "Susur sungai di sekitar Dusun Turi — salah satu aktivitas andalan Widuri. Tanyakan rute & estimasi waktu ke pengelola sebelum berangkat.",
   },
 
   {
     id: 3,
-    title: "Wisata Kuliner",
-    duration: "2 Jam",
-    level: "Santai",
-    icon: "🍜",
+    title: "Outbound",
+    duration: "Sesuai Paket",
+    level: "Kelompok",
+    icon: "🤝",
+    image: malamKebersamaan,
     description:
-      "Mencicipi makanan khas desa yang dimasak langsung oleh masyarakat.",
+      "Kegiatan outbound untuk sekolah, kampus, maupun perusahaan — cocok untuk membangun kekompakan tim.",
   },
 
   {
     id: 4,
-    title: "Camping",
-    duration: "1 Malam",
-    level: "Menengah",
-    icon: "🏕️",
+    title: "Kemah Pramuka & Makrab",
+    duration: "1-2 Hari",
+    level: "Kelompok",
+    icon: "⛺",
+    image: apiUnggunKemah,
     description:
-      "Menginap di alam terbuka lengkap dengan api unggun dan barbeque.",
+      "Widuri kerap digunakan untuk kemah pramuka sekolah maupun malam keakraban (makrab) organisasi/kampus.",
   },
 
   {
     id: 5,
-    title: "Jeep Adventure",
-    duration: "90 Menit",
-    level: "Sedang",
-    icon: "🚙",
+    title: "Wisata Kuliner",
+    duration: "Fleksibel",
+    level: "Santai",
+    icon: "🍜",
+    image: kafePerahu,
     description:
-      "Menjelajahi jalur pedesaan menggunakan kendaraan off-road.",
+      "Bersantai di Kafe Perahu Widuri, kafe unik berbentuk perahu kayu, terutama nyaman dikunjungi saat malam hari.",
   },
 
   {
     id: 6,
-    title: "Pertunjukan Seni",
-    duration: "1 Jam",
+    title: "Pentas Seni & Budaya",
+    duration: "Sesuai Jadwal",
     level: "Semua Usia",
     icon: "🎭",
+    image: tariTradisional,
     description:
-      "Menikmati tarian dan musik tradisional yang dibawakan masyarakat desa.",
+      "Sesekali ada pentas tari/seni tradisional di area panggung terbuka Widuri. Jadwal tidak tetap, konfirmasi ke pengelola.",
   },
 ];

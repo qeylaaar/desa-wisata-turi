@@ -1,15 +1,6 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
-import { gallery } from "../data/gallery";
-
-const categories = [
-  "Semua",
-  "Alam",
-  "Budaya",
-  "Adventure",
-  "Kuliner",
-];
+import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import { gallery, galleryCategories } from "../data/gallery";
 
 export default function Gallery() {
   const [active, setActive] = useState("Semua");
@@ -20,183 +11,143 @@ export default function Gallery() {
       ? gallery
       : gallery.filter((item) => item.category === active);
 
-  const openLightbox = (id: number) => {
-    const index = filtered.findIndex((item) => item.id === id);
-    setSelected(index);
+  const openAt = (id: number) => setSelected(id);
+  const close = () => setSelected(null);
+
+  const currentIndex = filtered.findIndex((item) => item.id === selected);
+
+  const showPrev = () => {
+    if (currentIndex === -1) return;
+    const prevIndex =
+      currentIndex === 0 ? filtered.length - 1 : currentIndex - 1;
+    setSelected(filtered[prevIndex].id);
   };
 
-  const closeLightbox = () => setSelected(null);
-
-  const prevImage = () => {
-    if (selected === null) return;
-    setSelected(selected === 0 ? filtered.length - 1 : selected - 1);
+  const showNext = () => {
+    if (currentIndex === -1) return;
+    const nextIndex =
+      currentIndex === filtered.length - 1 ? 0 : currentIndex + 1;
+    setSelected(filtered[nextIndex].id);
   };
 
-  const nextImage = () => {
-    if (selected === null) return;
-    setSelected(selected === filtered.length - 1 ? 0 : selected + 1);
-  };
-
-  const current = selected !== null ? filtered[selected] : null;
+  const activeItem = gallery.find((item) => item.id === selected);
 
   return (
-    <section id="galeri" className="py-28 bg-white">
-
+    <section id="galeri" className="py-28 bg-gray-50 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
-
         <div className="text-center">
-
           <span className="uppercase tracking-[4px] text-green-600 font-semibold">
             Galeri
           </span>
 
-          <h2 className="text-5xl font-bold mt-4">
-            Momen di Desa Wisata
-          </h2>
-
-          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
+          <h2 className="text-5xl font-bold mt-4">Momen di Widuri</h2>
 
           <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
-            Kumpulan dokumentasi keindahan alam, budaya, dan
-            keseruan aktivitas para pengunjung selama berada
-            di desa wisata.
+            Sekilas suasana alam, budaya, dan keseruan pengunjung yang
+            tertangkap kamera di Wisata Dusun Turi.
           </p>
-
         </div>
 
         <div className="flex justify-center flex-wrap gap-4 mt-14">
-
-          {categories.map((cat) => (
-
+          {galleryCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`px-6 py-3 rounded-full transition
-
-              ${
+              className={`px-6 py-3 rounded-full transition ${
                 active === cat
                   ? "bg-green-600 text-white"
-                  : "bg-gray-100 hover:bg-green-100"
+                  : "bg-white hover:bg-green-100 border"
               }`}
             >
               {cat}
             </button>
-
           ))}
-
         </div>
 
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 mt-16 [column-fill:_balance]">
-
+        <div className="columns-2 md:columns-3 gap-6 mt-16 [column-fill:_balance]">
           {filtered.map((item) => (
-
-            <div
+            <button
               key={item.id}
-              onClick={() => openLightbox(item.id)}
-              className="relative mb-6 break-inside-avoid rounded-3xl overflow-hidden cursor-pointer group"
+              onClick={() => openAt(item.id)}
+              className="relative w-full mb-6 block break-inside-avoid rounded-2xl overflow-hidden group focus:outline-none"
             >
-
               <img
                 src={item.image}
                 alt={item.title}
-                className="w-full object-cover group-hover:scale-110 transition duration-700"
+                loading="lazy"
+                className="w-full h-auto object-cover group-hover:scale-110 transition duration-700"
               />
 
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-300 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
-
-                <span className="text-yellow-300 text-xs uppercase tracking-[3px]">
-                  {item.category}
-                </span>
-
-                <h3 className="text-white text-lg font-bold mt-1">
-                  {item.title}
-                </h3>
-
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-300 flex items-end">
+                <div className="p-5 opacity-0 group-hover:opacity-100 transition duration-300 text-left">
+                  <p className="text-white font-semibold">{item.title}</p>
+                  <span className="text-green-200 text-sm">
+                    {item.category}
+                  </span>
+                </div>
               </div>
 
-              <div className="absolute top-4 right-4 bg-white/90 rounded-full p-2 opacity-0 group-hover:opacity-100 transition">
-                <ZoomIn size={18} className="text-green-700" />
+              <div className="absolute top-4 right-4 bg-white/90 rounded-full p-2 opacity-0 group-hover:opacity-100 transition duration-300">
+                <Expand size={16} className="text-green-700" />
               </div>
-
-            </div>
-
+            </button>
           ))}
-
         </div>
-
       </div>
 
-      <AnimatePresence>
-        {current && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeLightbox}
-            className="fixed inset-0 z-999 flex items-center justify-center p-6 backdrop-blur-sm"
-            style={{ background: "rgba(18, 46, 16, 0.88)" }}
+      {activeItem && (
+        <div
+          className="fixed inset-0 z-[90] bg-black/90 flex items-center justify-center p-6"
+          onClick={close}
+        >
+          <button
+            onClick={close}
+            className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 rounded-full p-3 transition"
           >
+            <X />
+          </button>
 
-            <button
-              onClick={closeLightbox}
-              className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 rounded-full p-3 transition"
-            >
-              <X size={24} />
-            </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              showPrev();
+            }}
+            className="absolute left-4 md:left-10 text-white bg-white/10 hover:bg-white/20 rounded-full p-3 transition"
+          >
+            <ChevronLeft />
+          </button>
 
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                prevImage();
-              }}
-              className="absolute left-6 top-1/2 -translate-y-1/2 text-white bg-white/10 hover:bg-white/20 rounded-full p-3 transition"
-            >
-              <ChevronLeft size={24} />
-            </button>
+          <div
+            className="max-w-4xl w-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={activeItem.image}
+              alt={activeItem.title}
+              className="w-full max-h-[75vh] object-contain rounded-2xl mx-auto"
+            />
 
-            <motion.div
-              key={current.id}
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-w-4xl w-full"
-            >
+            <div className="text-center mt-5">
+              <p className="text-white text-lg font-semibold">
+                {activeItem.title}
+              </p>
+              <span className="text-green-300 text-sm uppercase tracking-widest">
+                {activeItem.category}
+              </span>
+            </div>
+          </div>
 
-              <img
-                src={current.image}
-                alt={current.title}
-                className="w-full max-h-[75vh] object-contain rounded-2xl"
-              />
-
-              <div className="text-center mt-6">
-
-                <span className="text-yellow-300 text-xs uppercase tracking-[3px]">
-                  {current.category}
-                </span>
-
-                <h3 className="text-white text-2xl font-bold mt-2">
-                  {current.title}
-                </h3>
-
-              </div>
-
-            </motion.div>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                nextImage();
-              }}
-              className="absolute right-6 top-1/2 -translate-y-1/2 text-white bg-white/10 hover:bg-white/20 rounded-full p-3 transition"
-            >
-              <ChevronRight size={24} />
-            </button>
-
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              showNext();
+            }}
+            className="absolute right-4 md:right-10 text-white bg-white/10 hover:bg-white/20 rounded-full p-3 transition"
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,34 +1,32 @@
 import {
-  Star,
   Clock3,
   Users,
   Check,
+  MessageCircle,
 } from "lucide-react";
 
 import { packages } from "../data/packages";
 
 export default function Packages() {
   return (
-    <section id="paket" className="py-28 bg-gray-50">
+    <section id="paket" className="py-28 bg-gray-50 scroll-mt-24">
 
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="text-center">
 
           <span className="uppercase tracking-[4px] text-green-600 font-semibold">
-            Paket Wisata
+            Layanan Widuri
           </span>
 
           <h2 className="text-5xl font-bold mt-4">
-            Pilih Pengalaman Terbaikmu
+            Pilih Kebutuhan Kunjunganmu
           </h2>
 
-          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
-
           <p className="text-gray-500 mt-5 max-w-2xl mx-auto">
-            Paket wisata dirancang agar pengunjung dapat
-            menikmati keindahan alam, budaya,
-            kuliner, dan aktivitas desa dalam satu perjalanan.
+            Widuri tidak mematok paket harga tetap — setiap kebutuhan
+            (jumlah orang, durasi, fasilitas tambahan) disesuaikan
+            langsung dengan pengelola lewat WhatsApp.
           </p>
 
         </div>
@@ -39,55 +37,26 @@ export default function Packages() {
 
             <div
               key={item.id}
-              className={`relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition duration-500 hover:-translate-y-2
-
-              ${
-                item.popular
-                  ? "border-2 border-green-600"
-                  : ""
-              }`}
+              className="relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition duration-500 hover:-translate-y-2"
             >
-
-              {item.popular && (
-
-                <div className="absolute top-5 right-5 bg-green-600 text-white text-sm px-4 py-2 rounded-full z-10">
-                  ⭐ Paling Populer
-                </div>
-
-              )}
 
               <div className="overflow-hidden">
 
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-60 w-full object-cover hover:scale-110 duration-700"
+                  className="h-64 w-full object-cover hover:scale-110 duration-700"
                 />
 
               </div>
 
               <div className="p-8">
 
-                <div className="flex justify-between items-center">
+                <h3 className="text-2xl font-bold">
+                  {item.title}
+                </h3>
 
-                  <h3 className="text-2xl font-bold">
-                    {item.title}
-                  </h3>
-
-                  <div className="flex items-center gap-1 text-yellow-500">
-
-                    <Star
-                      size={18}
-                      fill="currentColor"
-                    />
-
-                    {item.rating}
-
-                  </div>
-
-                </div>
-
-                <div className="flex gap-6 text-gray-500 mt-6">
+                <div className="flex gap-6 text-gray-500 mt-6 flex-wrap">
 
                   <div className="flex items-center gap-2">
 
@@ -117,7 +86,7 @@ export default function Packages() {
                     >
                       <Check
                         size={18}
-                        className="text-green-600"
+                        className="text-green-600 shrink-0"
                       />
 
                       {feature}
@@ -127,27 +96,17 @@ export default function Packages() {
                   ))}
                 </div>
 
-                <div className="flex justify-between items-center mt-10">
-
-                  <div>
-
-                    <p className="text-gray-500 text-sm">
-                      Mulai dari
-                    </p>
-
-                    <h2 className="text-3xl font-bold text-green-700">
-
-                      {item.price}
-
-                    </h2>
-
-                  </div>
-
-                  <button className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold transition">
-                    Booking
-                  </button>
-
-                </div>
+                <a
+                  href={`https://wa.me/628175417952?text=${encodeURIComponent(
+                    `Halo Widuri, saya ingin tanya-tanya soal ${item.title}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-3.5 rounded-xl font-semibold transition mt-10 w-full"
+                >
+                  <MessageCircle size={18} />
+                  Tanya Harga via WhatsApp
+                </a>
 
               </div>
 

@@ -1,68 +1,151 @@
+import embungKaliaji from "../assets/photos/embung-kaliaji-siang.webp";
+import spotFotoGapura from "../assets/photos/spot-foto-gapura-bunga.webp";
+import panggungTerbuka from "../assets/photos/panggung-terbuka-gapura.webp";
+import pentasSeni from "../assets/photos/pentas-seni-tradisional.webp";
+import kafePerahu from "../assets/photos/kafe-perahu-malam.webp";
+import papanNama from "../assets/photos/papan-nama-widuri.webp";
+import campingSiang from "../assets/photos/camping-ground-siang.webp";
+import suasanaMalamTaman from "../assets/photos/suasana-malam-taman.webp";
+import campingMalamAtas from "../assets/photos/camping-ground-malam-atas.webp";
+import apiUnggun from "../assets/photos/api-unggun-kebersamaan.webp";
+import deretanTendaKuning from "../assets/photos/deretan-tenda-kuning.webp";
+import apiUnggunKemah from "../assets/photos/api-unggun-kemah-pramuka.webp";
+import angklung from "../assets/photos/pentas-musik-angklung.webp";
+import trackingSungaiRombongan from "../assets/photos/tracking-sungai-rombongan.webp";
+import malamKebersamaan from "../assets/photos/malam-kebersamaan-peserta.webp";
+import susurSungai from "../assets/photos/susur-sungai-bersama.webp";
+import tariTradisional from "../assets/photos/tari-tradisional-malam.webp";
+import pertukaranBudaya from "../assets/photos/program-pertukaran-budaya.webp";
+import keluargaSpotFoto from "../assets/photos/keluarga-spot-foto-gapura.webp";
+import prosesiPernikahan from "../assets/photos/prosesi-pernikahan.webp";
+
+export const galleryCategories = [
+  "Semua",
+  "Alam",
+  "Camping",
+  "Kuliner",
+  "Budaya",
+];
+
 export const gallery = [
   {
     id: 1,
-    title: "Panorama Embung Widuri",
+    title: "Embung Kaliaji di Siang Hari",
     category: "Alam",
-    image: "/gallery/panorama-embung-widuri.webp",
+    image: embungKaliaji,
   },
   {
     id: 2,
-    title: "Spot Foto Gapura Bunga Tepi Embung",
+    title: "Spot Foto Gapura Bunga",
     category: "Alam",
-    image: "/gallery/gapura-bunga-embung.webp",
+    image: spotFotoGapura,
   },
   {
     id: 3,
-    title: "Pertunjukan Seni Budaya di Alam Terbuka",
+    title: "Panggung Terbuka Tepi Embung",
     category: "Budaya",
-    image: "/gallery/pertunjukan-seni-budaya.webp",
+    image: panggungTerbuka,
   },
   {
     id: 4,
-    title: "Plaza & Panggung Kegiatan Warga",
+    title: "Pentas Seni Tradisional",
     category: "Budaya",
-    image: "/gallery/plaza-panggung-widuri.webp",
+    image: pentasSeni,
   },
   {
     id: 5,
-    title: "Gerbang Widuri Camping Ground",
-    category: "Adventure",
-    image: "/gallery/gerbang-camping-ground.webp",
+    title: "Kafe Perahu di Malam Hari",
+    category: "Kuliner",
+    image: kafePerahu,
   },
   {
     id: 6,
-    title: "Barisan Tenda di Siang Hari",
-    category: "Adventure",
-    image: "/gallery/barisan-tenda-siang.webp",
+    title: "Gerbang Widuri Camping Ground",
+    category: "Camping",
+    image: papanNama,
   },
   {
     id: 7,
-    title: "Camping Ground di Malam Hari",
-    category: "Adventure",
-    image: "/gallery/camping-malam-hari.webp",
+    title: "Camping Ground di Siang Hari",
+    category: "Camping",
+    image: campingSiang,
   },
   {
     id: 8,
-    title: "Deretan Tenda Menuju Api Unggun",
-    category: "Adventure",
-    image: "/gallery/tenda-kuning-api-unggun.webp",
+    title: "Suasana Malam yang Syahdu",
+    category: "Camping",
+    image: suasanaMalamTaman,
   },
   {
     id: 9,
-    title: "Kebersamaan di Sekitar Api Unggun",
-    category: "Adventure",
-    image: "/gallery/kebersamaan-api-unggun.webp",
+    title: "Tenda-Tenda saat Malam Hari",
+    category: "Camping",
+    image: campingMalamAtas,
   },
   {
     id: 10,
-    title: "Suasana Malam di Taman Widuri",
-    category: "Alam",
-    image: "/gallery/suasana-malam-taman.webp",
+    title: "Kebersamaan di Sekitar Api Unggun",
+    category: "Camping",
+    image: apiUnggun,
   },
   {
     id: 11,
-    title: "Kedai Kapal Kayu, Spot Kuliner Malam",
-    category: "Kuliner",
-    image: "/gallery/kedai-kapal-kayu.webp",
+    title: "Deretan Tenda dari Kejauhan",
+    category: "Camping",
+    image: deretanTendaKuning,
+  },
+  {
+    id: 12,
+    title: "Api Unggun Kemah Pramuka",
+    category: "Camping",
+    image: apiUnggunKemah,
+  },
+  {
+    id: 13,
+    title: "Pentas Musik Angklung",
+    category: "Budaya",
+    image: angklung,
+  },
+  {
+    id: 14,
+    title: "Keseruan Tracking Sungai",
+    category: "Alam",
+    image: trackingSungaiRombongan,
+  },
+  {
+    id: 15,
+    title: "Malam Kebersamaan Peserta",
+    category: "Camping",
+    image: malamKebersamaan,
+  },
+  {
+    id: 16,
+    title: "Susur Sungai Bersama",
+    category: "Alam",
+    image: susurSungai,
+  },
+  {
+    id: 17,
+    title: "Tari Tradisional saat Malam Budaya",
+    category: "Budaya",
+    image: tariTradisional,
+  },
+  {
+    id: 18,
+    title: "Program Pertukaran Budaya",
+    category: "Budaya",
+    image: pertukaranBudaya,
+  },
+  {
+    id: 19,
+    title: "Keluarga di Spot Foto Gapura",
+    category: "Alam",
+    image: keluargaSpotFoto,
+  },
+  {
+    id: 20,
+    title: "Prosesi Pernikahan di Widuri",
+    category: "Budaya",
+    image: prosesiPernikahan,
   },
 ];

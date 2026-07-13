@@ -1,57 +1,49 @@
+import campingGround from "../assets/photos/camping-ground-siang.webp";
+import apiUnggun from "../assets/photos/api-unggun-kebersamaan.webp";
+import prosesiPernikahan from "../assets/photos/prosesi-pernikahan.webp";
+
+// Widuri tidak mempublikasikan rate card / harga paket secara resmi di
+// manapun (sudah dicek: tidak ada di Instagram, Google Maps, maupun
+// platform tiket online). Karena itu field harga sengaja diarahkan ke
+// WhatsApp, bukan angka Rupiah karangan.
+
 export const packages = [
   {
     id: 1,
-    title: "Paket Jelajah Alam",
-    duration: "1 Hari",
-    people: "1-10 Orang",
-    price: "Rp250.000",
-    rating: 4.8,
-    popular: false,
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+    title: "Camping & Kemah Pramuka",
+    duration: "1 Hari - 1 Malam",
+    people: "Perorangan / Rombongan",
+    image: campingGround,
     features: [
-      "Guide Lokal",
-      "Snack Tradisional",
-      "Tiket Masuk",
-      "Dokumentasi",
+      "Lahan camping ground luas",
+      "Bisa bawa tenda sendiri atau sewa",
+      "Cocok untuk kemah pramuka sekolah",
     ],
   },
 
   {
     id: 2,
-    title: "Adventure Village",
-    duration: "2 Hari 1 Malam",
-    people: "2-15 Orang",
-    price: "Rp650.000",
-    rating: 5.0,
-    popular: true,
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+    title: "Outbound & Makrab",
+    duration: "Sesuai Kebutuhan Acara",
+    people: "Kelompok / Organisasi",
+    image: apiUnggun,
     features: [
-      "Camping",
-      "Api Unggun",
-      "Makan 3x",
-      "Guide",
-      "Jeep Tour",
-      "Souvenir",
+      "Area terbuka untuk games & team building",
+      "Suasana api unggun malam hari",
+      "Cocok untuk malam keakraban (makrab)",
     ],
   },
 
   {
     id: 3,
-    title: "Culture Experience",
-    duration: "1 Hari",
-    people: "1-20 Orang",
-    price: "Rp350.000",
-    rating: 4.9,
-    popular: false,
-    image:
-      "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9",
+    title: "Acara & Wedding",
+    duration: "Sesuai Kebutuhan Acara",
+    people: "Sesuai Kapasitas Acara",
+    image: prosesiPernikahan,
     features: [
-      "Belajar Membatik",
-      "Kuliner Desa",
-      "Workshop",
-      "Pertunjukan Seni",
+      "Sudah pernah dipakai untuk resepsi & prosesi pernikahan",
+      "Area terbuka tepi embung dengan latar alam",
+      "Cocok juga untuk pentas seni/budaya",
     ],
   },
 ];

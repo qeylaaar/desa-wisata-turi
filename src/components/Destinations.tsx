@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Star, ArrowRight } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { destinations } from "../data/destinations";
 
 const categories = [
@@ -7,7 +7,7 @@ const categories = [
   "Alam",
   "Budaya",
   "Adventure",
-  "Edukasi",
+  "Kuliner",
 ];
 
 export default function Destinations() {
@@ -19,7 +19,7 @@ export default function Destinations() {
       : destinations.filter((item) => item.category === active);
 
   return (
-    <section id="destinasi" className="py-28 bg-white">
+    <section id="destinasi" className="py-28 bg-white scroll-mt-24">
 
       <div className="max-w-7xl mx-auto px-6">
 
@@ -33,11 +33,9 @@ export default function Destinations() {
             Jelajahi Tempat Terbaik
           </h2>
 
-          <div className="h-0.75 w-24 rounded-full mt-4 mx-auto" style={{ background: "#58AF49" }} />
-
           <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
             Temukan berbagai destinasi wisata yang menawarkan
-            keindahan alam, budaya, hingga aktivitas edukatif
+            keindahan alam, budaya, hingga petualangan seru
             bagi seluruh keluarga.
           </p>
 
@@ -90,21 +88,9 @@ export default function Destinations() {
 
               <div className="p-7">
 
-                <div className="flex justify-between">
-
-                  <h3 className="text-2xl font-bold">
-                    {item.title}
-                  </h3>
-
-                  <div className="flex items-center gap-1 text-yellow-500">
-
-                    <Star size={18} fill="currentColor" />
-
-                    {item.rating}
-
-                  </div>
-
-                </div>
+                <h3 className="text-2xl font-bold">
+                  {item.title}
+                </h3>
 
                 <div className="flex items-center gap-2 mt-3 text-gray-500">
 
@@ -120,21 +106,20 @@ export default function Destinations() {
 
                 </p>
 
-                <div className="flex justify-between items-center mt-8">
+                <a
+                  href={`https://wa.me/628175417952?text=${encodeURIComponent(
+                    `Halo Widuri, saya ingin tanya tentang ${item.title}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 font-semibold text-green-600 hover:gap-3 transition mt-8"
+                >
 
-                  <span className="text-green-700 font-semibold">
-                    👥 {item.visitors}
-                  </span>
+                  Tanya via WhatsApp
 
-                  <button className="flex items-center gap-2 font-semibold text-green-600 hover:gap-3 transition">
+                  <ArrowRight size={18} />
 
-                    Lihat Detail
-
-                    <ArrowRight size={18} />
-
-                  </button>
-
-                </div>
+                </a>
 
               </div>
 

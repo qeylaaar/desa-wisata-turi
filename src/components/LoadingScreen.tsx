@@ -1,79 +1,68 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Mountain } from "lucide-react";
+import widuriLogo from "../assets/logo/widuri-logo.png";
 
 interface LoadingScreenProps {
   onFinish?: () => void;
-  duration?: number;
 }
 
-export default function LoadingScreen({
-  onFinish,
-  duration = 2200,
-}: LoadingScreenProps) {
-  const [visible, setVisible] = useState(true);
+export default function LoadingScreen({ onFinish }: LoadingScreenProps) {
   const [progress, setProgress] = useState(0);
+  const [hide, setHide] = useState(false);
 
   useEffect(() => {
-    const step = 100 / (duration / 30);
-
     const interval = setInterval(() => {
       setProgress((prev) => {
-        const next = prev + step;
-        return next >= 100 ? 100 : next;
+        if (prev >= 100) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + Math.floor(Math.random() * 12) + 5;
       });
-    }, 30);
+    }, 180);
 
-    const timeout = setTimeout(() => {
-      setVisible(false);
-      onFinish?.();
-    }, duration);
+    return () => clearInterval(interval);
+  }, []);
 
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timeout);
-    };
-  }, [duration, onFinish]);
+  useEffect(() => {
+    if (progress >= 100) {
+      const timeout = setTimeout(() => {
+        setHide(true);
+        onFinish?.();
+      }, 400);
+
+      return () => clearTimeout(timeout);
+    }
+  }, [progress, onFinish]);
+
+  if (hide) return null;
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: "easeInOut" }}
-          className="fixed inset-0 z-[9999] bg-green-900 flex flex-col items-center justify-center"
-        >
+    <div
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-green-900 transition-opacity duration-500 ${
+        progress >= 100 ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
+    >
+      <div className="relative flex items-center justify-center">
+        <div className="absolute w-40 h-40 rounded-full border-4 border-green-700/40 animate-ping" />
+        <div className="bg-white rounded-3xl px-6 py-5 shadow-2xl">
+          <img src={widuriLogo} alt="Widuri" className="h-16 w-auto animate-bounce" />
+        </div>
+      </div>
 
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-            className="w-20 h-20 rounded-3xl bg-white/10 flex items-center justify-center"
-          >
-            <Mountain size={40} className="text-white" />
-          </motion.div>
+      <p className="mt-8 text-green-200 uppercase tracking-[4px] text-sm">
+        Sleman, Yogyakarta
+      </p>
 
-          <h1 className="text-white text-2xl font-bold mt-8 tracking-wide">
-            Desa Wisata Turi
-          </h1>
+      <div className="mt-10 w-64 h-2 bg-green-800 rounded-full overflow-hidden">
+        <div
+          className="h-full bg-yellow-300 rounded-full transition-all duration-200"
+          style={{ width: `${Math.min(progress, 100)}%` }}
+        />
+      </div>
 
-          <p className="text-green-200 text-sm mt-2 uppercase tracking-[4px]">
-            Sleman, Yogyakarta
-          </p>
-
-          <div className="w-64 h-1.5 bg-white/10 rounded-full mt-10 overflow-hidden">
-            <motion.div
-              className="h-full bg-white rounded-full"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-
-          <span className="text-green-200 text-xs mt-3">
-            {Math.floor(progress)}%
-          </span>
-
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <p className="mt-4 text-green-200 text-sm">
+        {Math.min(progress, 100)}%
+      </p>
+    </div>
   );
 }
