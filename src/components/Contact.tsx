@@ -38,7 +38,7 @@ export default function Contact() {
 
         <div className="text-center">
 
-          <span className="uppercase tracking-[4px] text-green-600 font-semibold">
+          <span className="uppercase tracking-[4px] text-widuri-700 font-semibold">
             Hubungi Kami
           </span>
 
@@ -46,7 +46,7 @@ export default function Contact() {
             Rencanakan Kunjunganmu
           </h2>
 
-          <p className="text-gray-500 mt-5 max-w-2xl mx-auto">
+          <p className="text-ink-600 mt-5 max-w-2xl mx-auto">
             Pengelola Wisata Dusun Turi (Widuri) siap membantu informasi
             paket wisata, reservasi camping, maupun kegiatan kelompok.
           </p>
@@ -61,9 +61,9 @@ export default function Contact() {
 
             <div className="flex gap-5">
 
-              <div className="bg-green-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
+              <div className="bg-widuri-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
 
-                <MapPin className="text-green-600"/>
+                <MapPin className="text-widuri-700"/>
 
               </div>
 
@@ -73,7 +73,7 @@ export default function Contact() {
                   Alamat
                 </h3>
 
-                <p className="text-gray-500 mt-2">
+                <p className="text-ink-600 mt-2">
                   Bumi Perkemahan Widuri, Donokerto,
                   <br />
                   Kapanewon Turi, Kabupaten Sleman,
@@ -92,9 +92,9 @@ export default function Contact() {
               className="flex gap-5 group"
             >
 
-              <div className="bg-green-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-green-600 transition">
+              <div className="bg-widuri-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-widuri-600 transition">
 
-                <Phone className="text-green-600 group-hover:text-white transition"/>
+                <Phone className="text-widuri-700 group-hover:text-white transition"/>
 
               </div>
 
@@ -104,13 +104,24 @@ export default function Contact() {
                   WhatsApp / Telepon
                 </h3>
 
-                <p className="text-gray-500 mt-2 group-hover:text-green-600 transition">
+                <p className="text-ink-600 mt-2 group-hover:text-widuri-700 transition">
                   +62 817-5417-952 (Pak Toni)
                 </p>
 
               </div>
 
             </a>
+
+            <div className="pl-[76px] -mt-5 text-sm text-ink-500 space-y-1">
+              <p>
+                <span className="font-semibold text-ink-700">Camping / Outbound / Makrab / Sikrab:</span>{" "}
+                0822-4123-1117 (Mas Kenny) &middot; 0813-2843-6602 (Mba Fani)
+              </p>
+              <p>
+                <span className="font-semibold text-ink-700">Pernikahan:</span>{" "}
+                0818-474-737 &middot; 0838-6904-1409
+              </p>
+            </div>
 
             <a
               href="https://www.instagram.com/wisatadusunturi/"
@@ -119,9 +130,9 @@ export default function Contact() {
               className="flex gap-5 group"
             >
 
-              <div className="bg-green-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-green-600 transition">
+              <div className="bg-widuri-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-widuri-600 transition">
 
-                <InstagramIcon className="text-green-600 group-hover:text-white transition"/>
+                <InstagramIcon className="text-widuri-700 group-hover:text-white transition"/>
 
               </div>
 
@@ -131,7 +142,7 @@ export default function Contact() {
                   Instagram
                 </h3>
 
-                <p className="text-gray-500 mt-2 group-hover:text-green-600 transition">
+                <p className="text-ink-600 mt-2 group-hover:text-widuri-700 transition">
                   @wisatadusunturi
                 </p>
 
@@ -141,9 +152,9 @@ export default function Contact() {
 
             <div className="flex gap-5">
 
-              <div className="bg-green-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
+              <div className="bg-widuri-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
 
-                <Clock className="text-green-600"/>
+                <Clock className="text-widuri-700"/>
 
               </div>
 
@@ -153,16 +164,18 @@ export default function Contact() {
                   Jam Kunjungan
                 </h3>
 
-                <p className="text-gray-500 mt-2">
-                  Setiap hari &middot; disarankan konfirmasi &amp;
-                  reservasi lewat WhatsApp sebelum berkunjung.
+                <p className="text-ink-600 mt-2">
+                  Buka 24 jam setiap hari (menurut data Google Maps).
+                  Untuk reservasi camping/rombongan &amp; kelompok besar,
+                  tetap disarankan konfirmasi &amp; booking lewat WhatsApp
+                  sebelum berkunjung.
                 </p>
 
               </div>
 
             </div>
 
-            <div className="rounded-3xl overflow-hidden border h-64">
+            <div className="rounded-3xl overflow-hidden border border-cream-300 h-64">
               <iframe
                 title="Lokasi Bumi Perkemahan Widuri"
                 src="https://www.google.com/maps?q=-7.6492857,110.3766487&z=15&output=embed"
@@ -179,12 +192,12 @@ export default function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="bg-gray-50 rounded-3xl p-8 shadow h-fit"
+            className="bg-cream-100 rounded-3xl p-8 shadow h-fit"
           >
 
             <div className="space-y-6">
 
-              <p className="text-sm text-gray-500 -mt-2">
+              <p className="text-sm text-ink-600 -mt-2">
                 Isi form ini, pesanmu akan dikirim langsung lewat WhatsApp
                 ke pengelola Widuri.
               </p>
@@ -196,7 +209,7 @@ export default function Contact() {
                 onChange={handleChange}
                 type="text"
                 placeholder="Nama Lengkap"
-                className="w-full p-4 rounded-xl border outline-none focus:border-green-600"
+                className="w-full p-4 rounded-xl border border-cream-300 outline-none focus:border-widuri-600 bg-white"
               />
 
               <input
@@ -206,7 +219,7 @@ export default function Contact() {
                 onChange={handleChange}
                 type="text"
                 placeholder="Subjek (Contoh: Reservasi Camping)"
-                className="w-full p-4 rounded-xl border outline-none focus:border-green-600"
+                className="w-full p-4 rounded-xl border border-cream-300 outline-none focus:border-widuri-600 bg-white"
               />
 
               <textarea
@@ -216,12 +229,12 @@ export default function Contact() {
                 onChange={handleChange}
                 rows={6}
                 placeholder="Tulis pesan..."
-                className="w-full p-4 rounded-xl border outline-none focus:border-green-600"
+                className="w-full p-4 rounded-xl border border-cream-300 outline-none focus:border-widuri-600 bg-white"
               />
 
               <button
                 type="submit"
-                className="w-full bg-green-600 hover:bg-green-700 transition text-white rounded-xl py-4 flex items-center justify-center gap-3 font-semibold"
+                className="w-full bg-widuri-600 hover:bg-widuri-700 transition text-white rounded-xl py-4 flex items-center justify-center gap-3 font-semibold"
               >
 
                 <Send size={18}/>

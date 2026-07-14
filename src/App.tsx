@@ -6,9 +6,11 @@ import Stats from "./components/Stats";
 import WhyVillage from "./components/WhyVillage";
 import Destinations from "./components/Destinations";
 import Packages from "./components/Packages";
+import CtaBanner from "./components/CtaBanner";
 import Activities from "./components/Activities";
 import Gallery from "./components/Gallery";
 import Testimonials from "./components/Testimonials";
+import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
@@ -27,8 +29,10 @@ function App() {
       <Destinations />
       <Activities />
       <Packages />
+      <CtaBanner />
       <Gallery />
       <Testimonials />
+      <FAQ />
       <Contact />
       <Footer />
       <BackToTop />

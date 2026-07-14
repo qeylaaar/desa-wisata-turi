@@ -27,7 +27,8 @@ export default function BackToTop() {
           behavior: "smooth",
         })
       }
-      className="fixed bottom-8 right-8 bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-xl z-50"
+      aria-label="Kembali ke atas"
+      className="fixed bottom-8 right-8 bg-widuri-600 hover:bg-widuri-700 text-white p-4 rounded-full shadow-xl z-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
     >
       <ArrowUp />
     </button>

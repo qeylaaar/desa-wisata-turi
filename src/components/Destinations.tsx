@@ -25,7 +25,7 @@ export default function Destinations() {
 
         <div className="text-center">
 
-          <span className="uppercase tracking-[4px] text-green-600 font-semibold">
+          <span className="uppercase tracking-[4px] text-widuri-700 font-semibold">
             Destinasi
           </span>
 
@@ -33,7 +33,7 @@ export default function Destinations() {
             Jelajahi Tempat Terbaik
           </h2>
 
-          <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
+          <p className="mt-5 text-ink-600 max-w-2xl mx-auto">
             Temukan berbagai destinasi wisata yang menawarkan
             keindahan alam, budaya, hingga petualangan seru
             bagi seluruh keluarga.
@@ -52,8 +52,8 @@ export default function Destinations() {
 
               ${
                 active === cat
-                  ? "bg-green-600 text-white"
-                  : "bg-gray-100 hover:bg-green-100"
+                  ? "bg-widuri-600 text-white"
+                  : "bg-cream-200 hover:bg-widuri-100"
               }`}
             >
               {cat}
@@ -77,10 +77,11 @@ export default function Destinations() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
                   className="h-72 w-full object-cover group-hover:scale-110 transition duration-700"
                 />
 
-                <span className="absolute top-5 left-5 bg-green-600 text-white px-4 py-2 rounded-full text-sm">
+                <span className="absolute top-5 left-5 bg-widuri-600 text-white px-4 py-2 rounded-full text-sm">
                   {item.category}
                 </span>
 
@@ -92,7 +93,7 @@ export default function Destinations() {
                   {item.title}
                 </h3>
 
-                <div className="flex items-center gap-2 mt-3 text-gray-500">
+                <div className="flex items-center gap-2 mt-3 text-ink-600">
 
                   <MapPin size={18} />
 
@@ -100,7 +101,7 @@ export default function Destinations() {
 
                 </div>
 
-                <p className="mt-5 text-gray-600 leading-7">
+                <p className="mt-5 text-ink-600 leading-7">
 
                   {item.description}
 
@@ -112,7 +113,7 @@ export default function Destinations() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 font-semibold text-green-600 hover:gap-3 transition mt-8"
+                  className="flex items-center gap-2 font-semibold text-widuri-700 hover:gap-3 transition mt-8"
                 >
 
                   Tanya via WhatsApp

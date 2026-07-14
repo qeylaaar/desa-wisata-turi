@@ -1,15 +1,19 @@
-import campingGround from "../assets/photos/camping-ground-siang.webp";
+import campingMalam from "../assets/photos/camping-malam-tenda-kuning.webp";
 import trackingSungai from "../assets/photos/tracking-sungai-rombongan.webp";
-import malamKebersamaan from "../assets/photos/malam-kebersamaan-peserta.webp";
+import rombonganSusurSungai from "../assets/photos/rombongan-susur-sungai.webp";
 import apiUnggunKemah from "../assets/photos/api-unggun-kemah-pramuka.webp";
 import kafePerahu from "../assets/photos/kafe-perahu-malam.webp";
-import tariTradisional from "../assets/photos/tari-tradisional-malam.webp";
+import pertukaranBudaya from "../assets/photos/program-pertukaran-budaya.webp";
 
 // Daftar aktivitas ini disusun berdasarkan info resmi dari bio Instagram
 // @wisatadusunturi ("Kemah Pramuka - Outbound - Weeding - Camping - Makrab -
 // Tracking Sungai - dll") ditambah dokumentasi foto asli yang tersedia.
 // Durasi/level bersifat estimasi umum karena Widuri tidak mempublikasikan
 // rate card baku — selalu konfirmasi detail ke pengelola via WhatsApp.
+//
+// Update (foto): foto tiap kartu sudah dicek ulang agar sesuai judul —
+// sebelumnya beberapa kartu memakai foto yang salah (misal "Camping" memakai
+// foto taman malam, bukan foto tenda).
 
 export const activities = [
   {
@@ -18,7 +22,7 @@ export const activities = [
     duration: "1 Malam",
     level: "Semua Usia",
     icon: "🏕️",
-    image: campingGround,
+    image: campingMalam,
     description:
       "Menginap di area camping ground Widuri dengan tenda sendiri atau sewa, di alam terbuka kaki Gunung Merapi.",
   },
@@ -40,9 +44,9 @@ export const activities = [
     duration: "Sesuai Paket",
     level: "Kelompok",
     icon: "🤝",
-    image: malamKebersamaan,
+    image: rombonganSusurSungai,
     description:
-      "Kegiatan outbound untuk sekolah, kampus, maupun perusahaan — cocok untuk membangun kekompakan tim.",
+      "Kegiatan outbound untuk sekolah, kampus, maupun perusahaan — ice breaking, fun games, dan susur sungai bersama untuk membangun kekompakan tim.",
   },
 
   {
@@ -73,8 +77,8 @@ export const activities = [
     duration: "Sesuai Jadwal",
     level: "Semua Usia",
     icon: "🎭",
-    image: tariTradisional,
+    image: pertukaranBudaya,
     description:
-      "Sesekali ada pentas tari/seni tradisional di area panggung terbuka Widuri. Jadwal tidak tetap, konfirmasi ke pengelola.",
+      "Sesekali ada pentas tari/seni tradisional maupun program pertukaran budaya di area terbuka Widuri. Jadwal tidak tetap, konfirmasi ke pengelola.",
   },
 ];

@@ -1,0 +1,13 @@
+{
+  "name": "Widuri - Wisata Dusun Turi",
+  "short_name": "Widuri",
+  "description": "Destinasi wisata alam di kaki Gunung Merapi, Sleman, Yogyakarta.",
+  "icons": [
+    { "src": "/favicon-48x48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "theme_color": "#1f5d37",
+  "background_color": "#fffdfa",
+  "display": "standalone",
+  "start_url": "/"
+}

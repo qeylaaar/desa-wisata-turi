@@ -2,28 +2,42 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Favicon set (dibuat dari logo Widuri asli, bukan ikon generik) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Widuri - Wisata Dusun Turi | Sleman, Yogyakarta</title>
     <meta
       name="description"
-      content="Widuri (Wisata Dusun Turi) adalah destinasi wisata alam di kaki Gunung Merapi, Sleman, Yogyakarta. Nikmati camping, susur sungai, Embung Kaliaji, kuliner, dan budaya lokal."
+      content="Widuri (Wisata Dusun Turi) adalah destinasi wisata alam di kaki Gunung Merapi, Sleman, Yogyakarta. Paket resmi camping, kemah pramuka, outbound, makrab, sikrab & pernikahan outdoor — lengkap dengan susur sungai, Embung Kaliaji, kuliner, dan budaya lokal."
     />
     <meta
       name="keywords"
-      content="wisata dusun turi, widuri, bumi perkemahan widuri, embung kaliaji, wisata sleman, wisata jogja, camping turi, desa wisata yogyakarta"
+      content="wisata dusun turi, widuri, bumi perkemahan widuri, embung kaliaji, wisata sleman, wisata jogja, camping turi, paket kemah, paket outbound, makrab jogja, sikrab, wedding outdoor sleman, desa wisata yogyakarta"
     />
     <meta name="author" content="Widuri - Wisata Dusun Turi" />
-    <meta name="theme-color" content="#166534" />
+    <meta name="theme-color" content="#1f5d37" />
+
+    <!--
+      PENTING: ganti "ganti-dengan-domain-asli.com" di bawah (canonical URL
+      & structured data) dengan domain asli setelah situs ini di-deploy.
+    -->
+    <link rel="canonical" href="https://ganti-dengan-domain-asli.com/" />
 
     <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://ganti-dengan-domain-asli.com/" />
     <meta property="og:title" content="Widuri - Wisata Dusun Turi | Sleman, Yogyakarta" />
     <meta
       property="og:description"
-      content="Destinasi wisata alam di kaki Gunung Merapi: camping, susur sungai, Embung Kaliaji, kafe unik & budaya khas Dusun Turi, Sleman."
+      content="Paket resmi camping, kemah pramuka, outbound, makrab, sikrab & pernikahan outdoor di kaki Gunung Merapi, lengkap dengan susur sungai, Embung Kaliaji, dan budaya khas Dusun Turi, Sleman."
     />
     <meta
       property="og:image"
@@ -35,12 +49,118 @@
     <meta name="twitter:title" content="Widuri - Wisata Dusun Turi" />
     <meta
       name="twitter:description"
-      content="Destinasi wisata alam di kaki Gunung Merapi: camping, susur sungai, Embung Kaliaji, kafe unik & budaya khas Dusun Turi, Sleman."
+      content="Paket resmi camping, kemah pramuka, outbound, makrab, sikrab & pernikahan outdoor di kaki Gunung Merapi, Sleman."
     />
     <meta
       name="twitter:image"
       content="/og-image.jpg"
     />
+
+    <!--
+      Data terstruktur (Schema.org) — HANYA berisi fakta yang sudah
+      diverifikasi lewat Google Maps (Juli 2026): nama, alamat, koordinat,
+      rating, dan jam buka listing "Wisata Dusun Turi". Membantu Google
+      menampilkan rating/jam buka langsung di hasil pencarian.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["TouristAttraction", "Campground"],
+        "name": "Wisata Dusun Turi (Widuri)",
+        "description": "Destinasi wisata alam di kaki Gunung Merapi, Sleman, Yogyakarta. Camping, kemah pramuka, outbound, makrab, sikrab, susur sungai, dan pernikahan outdoor.",
+        "image": "https://ganti-dengan-domain-asli.com/og-image.jpg",
+        "telephone": "+62 817-5417-952",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Donokerto, Kapanewon Turi",
+          "addressLocality": "Kabupaten Sleman",
+          "addressRegion": "Daerah Istimewa Yogyakarta",
+          "postalCode": "55551",
+          "addressCountry": "ID"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -7.6485367,
+          "longitude": 110.3769974
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.8",
+          "reviewCount": "107"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday", "Tuesday", "Wednesday", "Thursday",
+            "Friday", "Saturday", "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "sameAs": [
+          "https://www.instagram.com/wisatadusunturi/",
+          "https://www.facebook.com/p/Wisata-Dusun-Turi-Widuri-100069754183844/"
+        ]
+      }
+    </script>
+
+    <!-- FAQPage — isinya sama persis dengan section FAQ yang tampil di halaman -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Apakah tenda disediakan untuk Paket Kemah?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tidak. Paket Kemah A (2 Hari 1 Malam) maupun Paket B (3 Hari 2 Malam) tidak termasuk tenda — peserta perlu membawa tenda sendiri atau menyewa dari pihak lain. Fasilitas yang disediakan Widuri meliputi camping ground, aula/pendopo, dapur, MCK, listrik, dan keamanan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apa bedanya Makrab dan Sikrab?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Makrab (Malam Keakraban) adalah paket menginap semalam, sedangkan Sikrab (Siang Keakraban) adalah versi tanpa menginap yang berlangsung sekitar 8 jam di siang hari."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Boleh tidak bawa catering/makanan dari luar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Boleh. Kalau menggunakan jasa catering dari luar Widuri, akan dikenakan biaya tambahan Rp 1.500 per porsi sesuai ketentuan resmi yang berlaku."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana kalau jumlah peserta kurang dari minimal paket?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Akan dikenakan biaya tambahan per orang (sekitar Rp 3.000–4.000 tergantung jenis paket) untuk menutup selisihnya."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Widuri buka jam berapa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Berdasarkan data Google Maps, Widuri buka 24 jam setiap hari. Tetap disarankan konfirmasi jadwal lewat WhatsApp untuk reservasi camping, kemah, atau acara berkelompok."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara reservasi atau booking?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hubungi kontak WhatsApp yang tersedia di setiap kategori paket. Pemesanan baru dianggap resmi setelah uang muka (DP) dibayarkan, umumnya 15% dari total biaya."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

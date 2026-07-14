@@ -1,4 +1,102 @@
+/* Font: Fraunces (display/heading) — warm, soft-contrast serif with genuine
+   character (rounded ball terminals, gentle curves) that reads as inviting
+   travel/heritage storytelling rather than a rugged poster face (Bevan) or a
+   generic rounded sans. Deliberately NOT a high-contrast editorial serif
+   (e.g. Playfair) — paired with this site's cream background + terracotta
+   accent, a high-contrast serif is one of the most recognizable "AI landing
+   page" tells; Fraunces' soft, low-contrast strokes read as warm/handmade
+   instead of that generic-elegant template look. */
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+@import "@fontsource/fraunces/800.css";
+
+/* Font: Karla (body) — warm humanist grotesk, clean for long-form Indonesian
+   copy without leaning on the same geometric sans every AI-generated site
+   reaches for. */
+@import "@fontsource/karla/400.css";
+@import "@fontsource/karla/500.css";
+@import "@fontsource/karla/600.css";
+@import "@fontsource/karla/700.css";
+@import "@fontsource/karla/800.css";
+
 @import "tailwindcss";
+
+/*
+  Palette resmi Widuri — diturunkan langsung dari materi resmi pengelola:
+  - widuri (hijau)   -> warna daun/logo Widuri
+  - terracotta       -> warna oranye-bata pada poster Paket Kemah & banner "WIDURI"
+  - gold             -> warna api unggun pada poster Paket Kemah
+  - navy             -> warna latar poster Outbound
+  - cream            -> warna latar krem yang dipakai hampir di semua poster resmi
+  - ink              -> warna teks cokelat gelap yang dipakai di poster (pengganti abu-abu netral)
+  Setiap shade sudah dicek rasio kontrasnya (WCAG AA) untuk pasangan teks/latar yang dipakai di komponen.
+*/
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Karla", "Segoe UI", Roboto, sans-serif;
+
+  --color-widuri-50: #f0faf2;
+  --color-widuri-100: #dcf3e1;
+  --color-widuri-200: #b9e7c6;
+  --color-widuri-300: #8fd5a3;
+  --color-widuri-400: #62be7c;
+  --color-widuri-500: #3ea75a;
+  --color-widuri-600: #298048;
+  --color-widuri-700: #1f5d37;
+  --color-widuri-800: #1b4c2e;
+  --color-widuri-900: #18402a;
+  --color-widuri-950: #0c2415;
+
+  --color-terracotta-50: #fdf3ef;
+  --color-terracotta-100: #fbe3da;
+  --color-terracotta-200: #f6c6b2;
+  --color-terracotta-300: #eea184;
+  --color-terracotta-400: #e17b58;
+  --color-terracotta-500: #d25836;
+  --color-terracotta-600: #b4432a;
+  --color-terracotta-700: #93361f;
+  --color-terracotta-800: #762d1d;
+  --color-terracotta-900: #61281c;
+  --color-terracotta-950: #33120c;
+
+  --color-gold-50: #fffbeb;
+  --color-gold-100: #fff3c6;
+  --color-gold-200: #ffe38d;
+  --color-gold-300: #ffcd57;
+  --color-gold-400: #fbb431;
+  --color-gold-500: #f0951a;
+  --color-gold-600: #ce7412;
+  --color-gold-700: #a65913;
+  --color-gold-800: #874915;
+  --color-gold-900: #713d14;
+
+  --color-navy-50: #eef5fc;
+  --color-navy-100: #d9e9f8;
+  --color-navy-200: #b4d2f0;
+  --color-navy-300: #82b2e2;
+  --color-navy-400: #4f8dcb;
+  --color-navy-500: #2a6bae;
+  --color-navy-600: #185090;
+  --color-navy-700: #123f73;
+  --color-navy-800: #11335d;
+  --color-navy-900: #112b4b;
+  --color-navy-950: #0a1930;
+
+  --color-cream-50: #fffdfa;
+  --color-cream-100: #fdf8ef;
+  --color-cream-200: #faefdc;
+  --color-cream-300: #f3e1bf;
+  --color-cream-400: #e8cb94;
+  --color-cream-500: #d8af6c;
+
+  --color-ink-400: #948873;
+  --color-ink-500: #7a6f5e;
+  --color-ink-600: #5c5140;
+  --color-ink-700: #453c2f;
+  --color-ink-800: #332c22;
+  --color-ink-900: #241f19;
+}
 
 :root {
   color-scheme: light;
@@ -15,9 +113,14 @@
 
 body {
   margin: 0;
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   background: #ffffff;
-  color: #1f2937;
+  color: var(--color-ink-800);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 img {
@@ -30,9 +133,18 @@ img {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3f4f6;
+  background: var(--color-cream-100);
 }
 ::-webkit-scrollbar-thumb {
-  background: #16a34a;
+  background: var(--color-widuri-600);
   border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

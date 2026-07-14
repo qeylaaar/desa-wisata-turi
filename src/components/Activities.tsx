@@ -6,7 +6,7 @@ export default function Activities() {
     <section id="aktivitas" className="py-28 bg-white scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center">
-          <span className="uppercase tracking-[4px] text-green-600 font-semibold">
+          <span className="uppercase tracking-[4px] text-widuri-700 font-semibold">
             Aktivitas
           </span>
 
@@ -14,7 +14,7 @@ export default function Activities() {
             Hal Seru yang Bisa Kamu Lakukan
           </h2>
 
-          <p className="mt-5 text-gray-500 max-w-2xl mx-auto">
+          <p className="mt-5 text-ink-600 max-w-2xl mx-auto">
             Dari tracking, camping, hingga pentas budaya, Widuri
             menyediakan beragam aktivitas untuk semua kalangan usia.
           </p>
@@ -29,6 +29,7 @@ export default function Activities() {
               <img
                 src={item.image}
                 alt={item.title}
+                loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition duration-700"
               />
 

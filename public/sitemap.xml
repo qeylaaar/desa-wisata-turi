@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PENTING: ganti "https://ganti-dengan-domain-asli.com/" di bawah dengan
+  domain asli situs ini setelah di-deploy (misalnya domain Vercel-mu, atau
+  domain sendiri kalau sudah beli). Sitemap ini cuma berguna kalau URL-nya
+  sudah benar sesuai domain yang aktif.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://ganti-dengan-domain-asli.com/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -1,7 +1,7 @@
-import panoramaAlam from "../assets/photos/embung-kaliaji-siang.webp";
-import spotInstagramable from "../assets/photos/spot-foto-gapura-bunga.webp";
+import panoramaAlam from "../assets/photos/embung-kaliaji-panorama-siang.webp";
+import spotInstagramable from "../assets/photos/gapura-bunga-embung.webp";
 import kafePerahuFoto from "../assets/photos/kafe-perahu-malam.webp";
-import budayaFoto from "../assets/photos/pentas-seni-tradisional.webp";
+import budayaFoto from "../assets/photos/tari-tradisional-lorong-malam.webp";
 
 // Catatan akurasi: teks di bawah sengaja disesuaikan agar match dengan
 // data terverifikasi di src/data/ (destinations.ts, activities.ts) —
@@ -33,13 +33,13 @@ const features = [
 
 export default function WhyVillage() {
   return (
-    <section id="tentang" className="py-28 bg-gray-50 scroll-mt-24">
+    <section id="tentang" className="py-28 bg-cream-100 scroll-mt-24">
 
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="text-center mb-16">
 
-          <span className="uppercase tracking-[5px] text-green-600 font-semibold">
+          <span className="uppercase tracking-[5px] text-widuri-700 font-semibold">
             Mengapa Kami
           </span>
 
@@ -47,7 +47,7 @@ export default function WhyVillage() {
             Pengalaman Wisata yang Berbeda
           </h2>
 
-          <p className="text-gray-500 mt-5 max-w-2xl mx-auto">
+          <p className="text-ink-600 mt-5 max-w-2xl mx-auto">
             Desa wisata menghadirkan perpaduan alam,
             budaya, edukasi, dan keramahan masyarakat
             sehingga memberikan pengalaman yang
@@ -68,6 +68,7 @@ export default function WhyVillage() {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
                 />
               </div>
@@ -77,7 +78,7 @@ export default function WhyVillage() {
                   {item.title}
                 </h3>
 
-                <p className="text-gray-500 mt-3 leading-7">
+                <p className="text-ink-600 mt-3 leading-7">
                   {item.text}
                 </p>
               </div>

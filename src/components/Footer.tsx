@@ -8,6 +8,7 @@ const menu = [
   { label: "Aktivitas", href: "#aktivitas" },
   { label: "Paket Wisata", href: "#paket" },
   { label: "Galeri", href: "#galeri" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 const info = [
@@ -25,7 +26,7 @@ const info = [
 
 export default function Footer() {
   return (
-    <footer className="bg-green-900 text-white">
+    <footer className="bg-gradient-to-b from-widuri-900 to-widuri-950 text-white">
 
       <div className="max-w-7xl mx-auto px-6 py-20">
 
@@ -37,7 +38,7 @@ export default function Footer() {
               <img src={widuriLogo} alt="Widuri - Wisata Dusun Turi" className="h-11 w-auto" />
             </div>
 
-            <p className="mt-5 text-green-100 leading-7">
+            <p className="mt-5 text-widuri-100 leading-7">
               Wisata Dusun Turi &mdash; menyajikan pengalaman camping,
               alam, dan budaya di kaki Gunung Merapi, Sleman.
             </p>
@@ -50,11 +51,11 @@ export default function Footer() {
               Menu
             </h3>
 
-            <ul className="space-y-3 text-green-100">
+            <ul className="space-y-3 text-widuri-100">
 
               {menu.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} className="hover:text-yellow-300 transition">
+                  <a href={item.href} className="hover:text-gold-300 transition">
                     {item.label}
                   </a>
                 </li>
@@ -70,7 +71,7 @@ export default function Footer() {
               Informasi
             </h3>
 
-            <ul className="space-y-3 text-green-100">
+            <ul className="space-y-3 text-widuri-100">
 
               {info.map((item) => (
                 <li key={item.label}>
@@ -78,7 +79,7 @@ export default function Footer() {
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="hover:text-yellow-300 transition"
+                    className="hover:text-gold-300 transition"
                   >
                     {item.label}
                   </a>
@@ -102,7 +103,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram Widuri"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-yellow-300 hover:text-green-900 flex items-center justify-center transition"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-gold-300 hover:text-widuri-900 flex items-center justify-center transition"
               >
                 <InstagramIcon size={18} />
               </a>
@@ -112,7 +113,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook Widuri"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-yellow-300 hover:text-green-900 flex items-center justify-center transition"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-gold-300 hover:text-widuri-900 flex items-center justify-center transition"
               >
                 <FacebookIcon size={18} />
               </a>
@@ -122,14 +123,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp Widuri"
-                className="w-11 h-11 rounded-full bg-white/10 hover:bg-yellow-300 hover:text-green-900 flex items-center justify-center transition"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-gold-300 hover:text-widuri-900 flex items-center justify-center transition"
               >
                 <MessageCircle size={18} />
               </a>
 
             </div>
 
-            <div className="flex gap-3 mt-8 text-green-100">
+            <div className="flex gap-3 mt-8 text-widuri-100">
 
               <MapPin size={20} className="shrink-0 mt-0.5" />
 
@@ -145,9 +146,9 @@ export default function Footer() {
 
         </div>
 
-        <hr className="border-green-700 my-10"/>
+        <hr className="border-widuri-700 my-10"/>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-green-200 text-center">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-3 text-widuri-200 text-center">
 
           <p>
             &copy; {new Date().getFullYear()} Widuri &mdash; Wisata Dusun Turi. All Rights Reserved.
