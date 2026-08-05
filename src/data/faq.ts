@@ -32,7 +32,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Widuri buka jam berapa?",
     answer:
-      "Berdasarkan data Google Maps, Widuri buka 24 jam setiap hari. Meski begitu, untuk reservasi camping, kemah, atau acara berkelompok, tetap disarankan konfirmasi jadwal lewat WhatsApp terlebih dahulu supaya lokasi & fasilitas sudah siap saat kamu datang.",
+      "Widuri buka 24 jam setiap hari. Meski begitu, untuk reservasi camping, kemah, atau acara berkelompok, tetap disarankan konfirmasi jadwal lewat WhatsApp terlebih dahulu supaya lokasi & fasilitas sudah siap saat kamu datang.",
   },
   {
     question: "Bagaimana cara reservasi atau booking?",

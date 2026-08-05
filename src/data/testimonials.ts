@@ -26,10 +26,16 @@ export type PlaceRating = {
   mapsUrl: string;
 };
 
+// Format URL sengaja pakai skema resmi Google
+// (maps/search/?api=1&query=...&query_place_id=...), BUKAN format lama
+// (maps/place/?q=place_id:...) — format lama itu penyebab link tidak
+// kebuka dengan benar di HP (gagal serah-terima ke app Google Maps di
+// Android/iOS). Format ini yang didokumentasikan resmi oleh Google dan
+// teruji jalan di browser desktop, browser HP, maupun app Google Maps.
 const WISATA_DUSUN_TURI_URL =
-  "https://www.google.com/maps/place/?q=place_id:ChIJN6a-BMtfei4RuiK9JopUYsA";
+  "https://www.google.com/maps/search/?api=1&query=Wisata+Dusun+Turi&query_place_id=ChIJN6a-BMtfei4RuiK9JopUYsA";
 const BUMI_PERKEMAHAN_WIDURI_URL =
-  "https://www.google.com/maps/place/?q=place_id:ChIJYY4NAQBfei4Rq3nXVrPOy9k";
+  "https://www.google.com/maps/search/?api=1&query=Bumi+Perkemahan+Widuri&query_place_id=ChIJYY4NAQBfei4Rq3nXVrPOy9k";
 
 export const placeRatings: PlaceRating[] = [
   {

@@ -6,6 +6,7 @@ const menus = [
   { label: "Beranda", href: "#beranda" },
   { label: "Destinasi", href: "#destinasi" },
   { label: "Aktivitas", href: "#aktivitas" },
+  { label: "Edukatif", href: "#edukatif" },
   { label: "Paket", href: "#paket" },
   { label: "Galeri", href: "#galeri" },
   { label: "Tentang", href: "#tentang" },

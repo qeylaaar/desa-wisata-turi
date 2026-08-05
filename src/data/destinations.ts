@@ -58,7 +58,7 @@ export const destinations = [
 
   {
     id: 5,
-    title: "Pentas Seni & Budaya Desa",
+    title: "Pentas Seni & Budaya",
     category: "Budaya",
     location: "Wisata Dusun Turi",
     image: tariTradisional,

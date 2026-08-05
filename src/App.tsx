@@ -8,6 +8,7 @@ import Destinations from "./components/Destinations";
 import Packages from "./components/Packages";
 import CtaBanner from "./components/CtaBanner";
 import Activities from "./components/Activities";
+import WisataEdukatif from "./components/WisataEdukatif";
 import Gallery from "./components/Gallery";
 import Testimonials from "./components/Testimonials";
 import FAQ from "./components/FAQ";
@@ -28,6 +29,7 @@ function App() {
       <WhyVillage />
       <Destinations />
       <Activities />
+      <WisataEdukatif />
       <Packages />
       <CtaBanner />
       <Gallery />

@@ -4,10 +4,19 @@ import {
   MapPin,
   Clock,
   Send,
+  ExternalLink,
 } from "lucide-react";
 import { InstagramIcon } from "./SocialIcons";
 
 const WHATSAPP_NUMBER = "628175417952"; // Pak Toni - CP resmi Wisata Dusun Turi (Widuri)
+
+// Format universal link resmi Google (maps/search/?api=1&query=...&query_place_id=...)
+// — sama seperti yang sudah diperbaiki & diverifikasi di Testimonials.tsx
+// (lanjutan 8), supaya konsisten kebuka baik di browser HP maupun ter-handoff
+// ke app Google Maps. place_id ini merujuk ke listing "Bumi Perkemahan Widuri"
+// yang sama dengan alamat pada section ini.
+const GOOGLE_MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Bumi+Perkemahan+Widuri&query_place_id=ChIJYY4NAQBfei4Rq3nXVrPOy9k";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", subject: "", message: "" });
@@ -59,11 +68,16 @@ export default function Contact() {
 
           <div className="space-y-8">
 
-            <div className="flex gap-5">
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex gap-5 group"
+            >
 
-              <div className="bg-widuri-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0">
+              <div className="bg-widuri-100 w-14 h-14 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-widuri-600 transition">
 
-                <MapPin className="text-widuri-700"/>
+                <MapPin className="text-widuri-700 group-hover:text-white transition"/>
 
               </div>
 
@@ -73,7 +87,7 @@ export default function Contact() {
                   Alamat
                 </h3>
 
-                <p className="text-ink-600 mt-2">
+                <p className="text-ink-600 mt-2 group-hover:text-widuri-700 transition">
                   Bumi Perkemahan Widuri, Donokerto,
                   <br />
                   Kapanewon Turi, Kabupaten Sleman,
@@ -81,9 +95,14 @@ export default function Contact() {
                   Daerah Istimewa Yogyakarta 55551
                 </p>
 
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-widuri-700 mt-2">
+                  Buka di Google Maps
+                  <ExternalLink size={14} />
+                </span>
+
               </div>
 
-            </div>
+            </a>
 
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}`}
@@ -114,12 +133,8 @@ export default function Contact() {
 
             <div className="pl-[76px] -mt-5 text-sm text-ink-500 space-y-1">
               <p>
-                <span className="font-semibold text-ink-700">Camping / Outbound / Makrab / Sikrab:</span>{" "}
+                <span className="font-semibold text-ink-700">Kontak lain:</span>{" "}
                 0822-4123-1117 (Mas Kenny) &middot; 0813-2843-6602 (Mba Fani)
-              </p>
-              <p>
-                <span className="font-semibold text-ink-700">Pernikahan:</span>{" "}
-                0818-474-737 &middot; 0838-6904-1409
               </p>
             </div>
 
@@ -165,10 +180,9 @@ export default function Contact() {
                 </h3>
 
                 <p className="text-ink-600 mt-2">
-                  Buka 24 jam setiap hari (menurut data Google Maps).
-                  Untuk reservasi camping/rombongan &amp; kelompok besar,
-                  tetap disarankan konfirmasi &amp; booking lewat WhatsApp
-                  sebelum berkunjung.
+                  Buka 24 jam setiap hari. Untuk reservasi camping/rombongan
+                  &amp; kelompok besar, tetap disarankan konfirmasi &amp;
+                  booking lewat WhatsApp sebelum berkunjung.
                 </p>
 
               </div>
@@ -185,6 +199,16 @@ export default function Contact() {
                 style={{ border: 0 }}
               />
             </div>
+
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 border border-widuri-600 text-widuri-700 hover:bg-widuri-600 hover:text-white transition rounded-xl py-3.5 font-semibold"
+            >
+              <MapPin size={18} />
+              Buka Lokasi di Google Maps
+            </a>
 
           </div>
 

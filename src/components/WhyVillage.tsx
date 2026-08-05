@@ -1,4 +1,4 @@
-import panoramaAlam from "../assets/photos/embung-kaliaji-panorama-siang.webp";
+import panoramaAlam from "../assets/photos/senja-gapura-embung-panorama.webp";
 import spotInstagramable from "../assets/photos/gapura-bunga-embung.webp";
 import kafePerahuFoto from "../assets/photos/kafe-perahu-malam.webp";
 import budayaFoto from "../assets/photos/tari-tradisional-lorong-malam.webp";
@@ -48,7 +48,7 @@ export default function WhyVillage() {
           </h2>
 
           <p className="text-ink-600 mt-5 max-w-2xl mx-auto">
-            Desa wisata menghadirkan perpaduan alam,
+            Destinasi wisata ini menghadirkan perpaduan alam,
             budaya, edukasi, dan keramahan masyarakat
             sehingga memberikan pengalaman yang
             berkesan bagi setiap pengunjung.

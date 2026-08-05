@@ -1,9 +1,9 @@
 import campingMalam from "../assets/photos/camping-malam-tenda-kuning.webp";
 import trackingSungai from "../assets/photos/tracking-sungai-rombongan.webp";
-import rombonganSusurSungai from "../assets/photos/rombongan-susur-sungai.webp";
+import outboundLingkaran from "../assets/photos/outbound-lingkaran-kekompakan.webp";
 import apiUnggunKemah from "../assets/photos/api-unggun-kemah-pramuka.webp";
 import kafePerahu from "../assets/photos/kafe-perahu-malam.webp";
-import pertukaranBudaya from "../assets/photos/program-pertukaran-budaya.webp";
+import tariFestivalGapura from "../assets/photos/tari-festival-gapura-siang.webp";
 
 // Daftar aktivitas ini disusun berdasarkan info resmi dari bio Instagram
 // @wisatadusunturi ("Kemah Pramuka - Outbound - Weeding - Camping - Makrab -
@@ -11,9 +11,23 @@ import pertukaranBudaya from "../assets/photos/program-pertukaran-budaya.webp";
 // Durasi/level bersifat estimasi umum karena Widuri tidak mempublikasikan
 // rate card baku — selalu konfirmasi detail ke pengelola via WhatsApp.
 //
-// Update (foto): foto tiap kartu sudah dicek ulang agar sesuai judul —
-// sebelumnya beberapa kartu memakai foto yang salah (misal "Camping" memakai
-// foto taman malam, bukan foto tenda).
+// Update Juli 2026 (revisi): Jemparingan & Wahana Kereta Wisata sempat
+// ditambahkan sebagai aktivitas terpisah, lalu dihapus lagi atas permintaan
+// pengelola karena sudah tercakup dalam poin-poin aktivitas lain di situs
+// ini. Foto keduanya masih ada di Galeri. (Jemparingan sekarang tampil lagi,
+// sebagai bagian dari section baru "Wisata Edukatif" — lihat wisataEdukatif.ts.)
+//
+// Update Juli 2026 (lanjutan 11): "Tracking Sungai" diperluas jadi "Tracking
+// Sungai & Sawah" — sumbernya "Profil Widuri" (PDF resmi) yang mencantumkan
+// tracking Widuri mencakup "dusun, embung, sawah, kebun, sungai sempor"
+// sekaligus, bukan cuma sungai. Foto tetap pakai foto sungai yang sudah ada
+// (rute sawah/embung/kebun-nya jadi satu rangkaian tracking yang sama, belum
+// ada foto spesifik momen di area sawahnya — kalau ada, kirim saja untuk
+// dipasang terpisah). Deskripsi "Wisata Kuliner" diperkaya sebutan menu khas
+// (opor bebek Bu Suyud, dll) — sumber sama, halaman "Makanan Tradisional".
+//
+// Update Juli 2026 (lanjutan 12): deskripsi "Outbound" nyebut "pipa pancuran"
+// eksplisit — sekarang ada foto aslinya (kamu kirim langsung), lihat gallery.ts.
 
 export const activities = [
   {
@@ -29,13 +43,13 @@ export const activities = [
 
   {
     id: 2,
-    title: "Tracking Sungai",
+    title: "Tracking Sungai & Sawah",
     duration: "Fleksibel",
     level: "Perlu Fisik Cukup",
     icon: "🥾",
     image: trackingSungai,
     description:
-      "Susur sungai di sekitar Dusun Turi — salah satu aktivitas andalan Widuri. Tanyakan rute & estimasi waktu ke pengelola sebelum berangkat.",
+      "Susur sungai, sawah, embung, hingga kebun di sekitar Dusun Turi — salah satu aktivitas andalan Widuri. Tanyakan rute & estimasi waktu ke pengelola sebelum berangkat.",
   },
 
   {
@@ -44,9 +58,9 @@ export const activities = [
     duration: "Sesuai Paket",
     level: "Kelompok",
     icon: "🤝",
-    image: rombonganSusurSungai,
+    image: outboundLingkaran,
     description:
-      "Kegiatan outbound untuk sekolah, kampus, maupun perusahaan — ice breaking, fun games, dan susur sungai bersama untuk membangun kekompakan tim.",
+      "Kegiatan outbound untuk sekolah, kampus, maupun perusahaan — ice breaking, fun games seperti pipa pancuran, dan susur sungai bersama untuk membangun kekompakan tim.",
   },
 
   {
@@ -68,7 +82,7 @@ export const activities = [
     icon: "🍜",
     image: kafePerahu,
     description:
-      "Bersantai di Kafe Perahu Widuri, kafe unik berbentuk perahu kayu, terutama nyaman dikunjungi saat malam hari.",
+      "Bersantai di Kafe Perahu Widuri, sambil mencicipi kuliner khas sekitar Turi — opor bebek Bu Suyud, gudangan, sego wiwit, hingga pecel.",
   },
 
   {
@@ -77,8 +91,8 @@ export const activities = [
     duration: "Sesuai Jadwal",
     level: "Semua Usia",
     icon: "🎭",
-    image: pertukaranBudaya,
+    image: tariFestivalGapura,
     description:
-      "Sesekali ada pentas tari/seni tradisional maupun program pertukaran budaya di area terbuka Widuri. Jadwal tidak tetap, konfirmasi ke pengelola.",
+      "Widuri pernah menjadi lokasi Widuri Art Festival (Music, Dance & Collective Art Exhibition) di area gapura kembar. Jadwal tidak tetap, konfirmasi ke pengelola.",
   },
 ];

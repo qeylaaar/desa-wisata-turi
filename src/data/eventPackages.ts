@@ -1,16 +1,18 @@
 import kemahImage from "../assets/photos/camping-ground-siang-luas.webp";
-import outbondImage from "../assets/photos/susur-sungai-bersama.webp";
+import outbondImage from "../assets/photos/outbound-lingkaran-kekompakan.webp";
 import makrabImage from "../assets/photos/malam-kebersamaan-peserta.webp";
 import sikrabImage from "../assets/photos/plaza-terbuka-tepi-embung.webp";
-import pernikahanImage from "../assets/photos/prosesi-pernikahan.webp";
+import pernikahanImage from "../assets/photos/pernikahan-keluarga-bahagia.webp";
 
 // =============================================================================
 // SUMBER DATA — dibaca langsung dari poster/flyer resmi yang dikirim pengelola
 // Widuri (Juli 2026): "MAKRAB 2026 Menginap", "SIKRAB 2026 Tidak Menginap"
 // (Paket 1–2 & Paket 3–4), "Pernikahan", "Paket Kemah A (2H1M)", "Paket Kemah B
-// (3H2M)", "Ketentuan Paket Kemah", dan "Outbound". Semua harga, syarat & nomor
-// kontak di bawah ini disalin apa adanya dari poster tersebut — tidak ada angka
-// karangan. Beberapa catatan penyesuaian editorial dijelaskan inline di bawah.
+// (3H2M)", "Ketentuan Paket Kemah", "Outbound", dan "HARGA PAKET OUTBOND/
+// AUTING ANAK SD" (lanjutan 11 — jadi plan "Paket Outing Edukatif (SD)" di
+// kategori outbond). Semua harga, syarat & nomor kontak di bawah ini disalin
+// apa adanya dari poster tersebut — tidak ada angka karangan. Beberapa catatan
+// penyesuaian editorial dijelaskan inline di bawah.
 // =============================================================================
 
 export type FeaturePlan = {
@@ -153,13 +155,13 @@ export const eventCategories: EventCategory[] = [
     id: "outbond",
     slug: "outbound",
     name: "Outbound",
-    tagline: "Ice breaking, fun games & susur sungai",
+    tagline: "Fun games, wisata edukatif & susur sungai",
     description:
-      "Paket sehari penuh untuk membangun kekompakan rombongan — dari ice breaking, aneka fun games, sampai susur sungai — ditutup dengan snack dan makan siang.",
+      "Dua pilihan: Paket Outbound reguler (ice breaking, fun games, susur sungai) untuk rombongan umum, atau Paket Outing Edukatif khusus SD yang memadukan permainan dengan pengenalan kearifan lokal — melukis caping, gamelan, tracking sawah, hingga membuat makanan tradisional.",
     image: outbondImage,
     accent: "navy",
     startingPrice: 85000,
-    priceNote: "Rp 85.000/peserta",
+    priceNote: "mulai Rp 85.000/peserta",
     plans: [
       {
         id: "outbound-reguler",
@@ -174,16 +176,50 @@ export const eventCategories: EventCategory[] = [
           "Snack + makan 1 kali",
         ],
       },
-    ],
-    terms: [
       {
-        items: [
-          "Peserta minimal 40 orang",
-          "Pesanan dianggap resmi setelah melakukan pembayaran uang muka",
+        // Sumber: poster resmi "HARGA PAKET OUTBOND/AUTING ANAK SD" (PDF
+        // terpisah dari poster Outbound reguler di atas) — disalin apa
+        // adanya, termasuk durasi tiap kegiatan. Nama plan sengaja tidak
+        // ditulis "Paket A" seperti di poster aslinya supaya tidak rancu
+        // dengan "Paket A" milik kategori Kemah.
+        id: "outbound-edukatif-sd",
+        name: "Paket Outing Edukatif (SD)",
+        price: 100000,
+        unit: "/peserta",
+        minParticipants: 50,
+        duration: "09.00–14.00 WIB (±5 jam)",
+        features: [
+          "Melukis & menggambar caping (1,5 jam)",
+          "Berlatih gamelan (1 jam)",
+          "Tracking sawah / tracking embung (1 jam)",
+          "Membuat makanan tradisional (1,5 jam)",
+          "Fun games: bola tampah, piramida air, pipa pancuran",
+          "Refleksi kegiatan",
+          "Welcome drink & snack, sego wiwit/kenduri, makan siang prasmanan",
         ],
       },
     ],
-    contacts: [{ label: "Kontak Outbound", numbers: ["0817-5417-952 (Toni)"] }],
+    terms: [
+      {
+        label: "Ketentuan Umum",
+        items: [
+          "Peserta minimal 40 orang (Paket Outbound) / 50 orang (Paket Outing Edukatif SD)",
+          "Program Outing Edukatif SD bisa disesuaikan dengan kebutuhan & referensi sekolah — durasi, lokasi, dan tema kegiatan",
+          "Pesanan dianggap resmi setelah melakukan pembayaran uang muka",
+        ],
+      },
+      {
+        label: "Fasilitas Paket Outing Edukatif (SD)",
+        note: "Sesuai poster resmi",
+        items: [
+          "Ruang terbuka hijau & aula/pendopo utama",
+          "MCK 16 unit, listrik & penerangan, air bersih",
+          "Sound system & mic, keamanan/parkir",
+          "Pemandu/fasilitator",
+        ],
+      },
+    ],
+    contacts: [KONTAK_UMUM],
   },
 
   {
@@ -408,12 +444,7 @@ export const eventCategories: EventCategory[] = [
       },
     ],
     terms: [],
-    contacts: [
-      {
-        label: "Kontak Pernikahan",
-        numbers: ["0818-474-737", "0817-5417-952", "0838-6904-1409"],
-      },
-    ],
+    contacts: [KONTAK_UMUM],
   },
 ];
 
