@@ -24,7 +24,7 @@ const Hero = () => {
 
         <p className="mt-6 text-lg text-gray-200 max-w-xl">
           Camping, kemah pramuka, outbound, makrab, hingga pernikahan outdoor
-          &mdash; lengkap dengan paket &amp; harga resmi dari pengelola Widuri.
+          &mdash; lengkap dengan paket resmi dari pengelola Widuri.
         </p>
 
         <div className="flex gap-4 flex-wrap mt-10">
@@ -53,7 +53,7 @@ const Hero = () => {
             href="#paket"
             className="bg-widuri-600 hover:bg-widuri-700 transition px-7 py-3.5 rounded-xl font-semibold"
           >
-            Lihat Paket & Harga
+            Lihat Paket Wisata
           </a>
           <a
             href="https://wa.me/628175417952"

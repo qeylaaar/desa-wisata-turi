@@ -22,12 +22,12 @@ export const faqs: FaqItem[] = [
   {
     question: "Boleh tidak bawa catering/makanan dari luar?",
     answer:
-      "Boleh. Kalau menggunakan jasa catering dari luar Widuri, akan dikenakan biaya tambahan Rp 1.500 per porsi sesuai ketentuan resmi yang berlaku untuk paket Makrab, Sikrab, dan Kemah.",
+      "Boleh. Kalau menggunakan jasa catering dari luar Widuri, akan dikenakan biaya tambahan per porsi sesuai ketentuan resmi yang berlaku untuk paket Makrab, Sikrab, dan Kemah. Rinciannya bisa ditanyakan langsung ke pengelola lewat WhatsApp.",
   },
   {
     question: "Bagaimana kalau jumlah peserta kurang dari minimal paket?",
     answer:
-      "Setiap paket punya jumlah peserta minimal masing-masing. Kalau peserta kurang dari minimal, akan dikenakan biaya tambahan per orang (sekitar Rp 3.000–4.000 tergantung jenis paket) untuk menutup selisihnya.",
+      "Setiap paket punya jumlah peserta minimal masing-masing. Kalau peserta kurang dari minimal, akan dikenakan biaya tambahan per orang untuk menutup selisihnya sesuai ketentuan tiap paket.",
   },
   {
     question: "Widuri buka jam berapa?",

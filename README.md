@@ -83,6 +83,18 @@ Kamu minta foto di kartu "Memasak Tradisional" (section Wisata Edukatif) diganti
 
 Catatan jujur: ini foto hidangan jadi (hasil masakan), bukan foto proses "sedang memasak" — tapi jauh lebih menggugah selera & lebih relevan dibanding foto workshop generik sebelumnya. Kalau ada foto proses memasaknya langsung (warga sedang menyiapkan/memasak), tetap lebih pas untuk dipasang di sini.
 
+### Agustus 2026 — Semua Nominal Harga Dihapus dari Website
+
+Atas permintaan penyusun, **seluruh nominal harga/tarif dihapus dari tampilan website**. Struktur paket, fasilitas, minimal peserta, durasi, dan syarat/ketentuan tetap utuh seperti poster resmi — yang hilang hanya angka rupiahnya. Rinciannya:
+
+- `src/data/eventPackages.ts` — field `price`, `unit`, `startingPrice`, `priceNote` dan fungsi `formatRupiah()` dihapus dari tipe & data. Tipe `CampingTier` sekarang hanya menyimpan `minParticipants`.
+- Nominal di syarat & ketentuan diganti jadi kalimat tanpa angka, misal "dikenai biaya tambahan Rp 4.000/orang" → "dikenai biaya tambahan per orang". Isi ketentuannya tidak dihilangkan, hanya angkanya.
+- `src/components/Packages.tsx` — kartu paket tidak lagi menampilkan harga; kartu tier harga di Paket Kemah diganti jadi kartu info **Durasi** dan **Jumlah peserta (minimal)**. Subjudul section jadi "Daftar paket & ketentuan resmi...".
+- `src/components/Hero.tsx` — tombol "Lihat Paket & Harga" → "Lihat Paket Wisata"; subjudul hero tidak lagi menyebut harga.
+- `src/data/faq.ts` + FAQ schema di `index.html` — nominal Rp di jawaban catering & kekurangan peserta dihapus, diarahkan ke kontak WhatsApp pengelola.
+
+Catatan: data harga aslinya masih tersimpan di poster resmi pengelola dan di riwayat Git project ini, jadi kalau nanti mau ditampilkan lagi tinggal dikembalikan.
+
 ### Juli 2026 (lanjutan 12) — 4 Foto Baru: Liwetan (Kuliner) & Pipa Pancuran (Outbound)
 
 Kamu kirim 4 foto baru langsung dengan keterangan kategorinya masing-masing:

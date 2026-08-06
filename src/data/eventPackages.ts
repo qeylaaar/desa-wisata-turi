@@ -10,16 +10,18 @@ import pernikahanImage from "../assets/photos/pernikahan-keluarga-bahagia.webp";
 // (Paket 1–2 & Paket 3–4), "Pernikahan", "Paket Kemah A (2H1M)", "Paket Kemah B
 // (3H2M)", "Ketentuan Paket Kemah", "Outbound", dan "HARGA PAKET OUTBOND/
 // AUTING ANAK SD" (lanjutan 11 — jadi plan "Paket Outing Edukatif (SD)" di
-// kategori outbond). Semua harga, syarat & nomor kontak di bawah ini disalin
-// apa adanya dari poster tersebut — tidak ada angka karangan. Beberapa catatan
-// penyesuaian editorial dijelaskan inline di bawah.
+// kategori outbond). Semua isi paket, syarat & nomor kontak di bawah ini
+// disalin apa adanya dari poster tersebut — tidak ada isi karangan.
+//
+// CATATAN REVISI: seluruh nominal harga/tarif SENGAJA TIDAK ditampilkan di
+// website atas permintaan pengelola/penyusun. Informasi biaya diarahkan ke
+// kontak WhatsApp pengelola. Struktur paket, fasilitas, dan ketentuan lain
+// tetap sama persis seperti poster resmi.
 // =============================================================================
 
 export type FeaturePlan = {
   id: string;
   name: string;
-  price: number;
-  unit: string;
   minParticipants: number;
   duration?: string;
   features: string[];
@@ -27,7 +29,6 @@ export type FeaturePlan = {
 
 export type CampingTier = {
   minParticipants: number;
-  price: number;
 };
 
 export type CampingPlan = {
@@ -59,8 +60,6 @@ export type EventCategory = {
   description: string;
   image: string;
   accent: Accent;
-  startingPrice: number;
-  priceNote: string;
   plans?: FeaturePlan[];
   campingPlans?: CampingPlan[];
   terms: TermsBlock[];
@@ -83,20 +82,18 @@ export const eventCategories: EventCategory[] = [
     name: "Paket Kemah",
     tagline: "Camping bersama rombongan, menginap 1–2 malam",
     description:
-      "Sewa lahan camping ground Widuri lengkap dengan aula, dapur, dan penerangan. Harga per orang mengikuti jumlah rombongan — makin besar rombongan, makin hemat per orangnya. Tenda tidak termasuk.",
+      "Sewa lahan camping ground Widuri lengkap dengan aula, dapur, dan penerangan. Tersedia Paket A (2 Hari 1 Malam) dan Paket B (3 Hari 2 Malam) dengan ketentuan jumlah peserta minimal. Tenda tidak termasuk.",
     image: kemahImage,
     accent: "terracotta",
-    startingPrice: 25000,
-    priceNote: "mulai Rp 25.000/orang",
     campingPlans: [
       {
         id: "kemah-a",
         name: "Paket A",
         duration: "2 Hari 1 Malam",
         tiers: [
-          { minParticipants: 55, price: 25000 },
-          { minParticipants: 45, price: 30000 },
-          { minParticipants: 30, price: 35000 },
+          { minParticipants: 55 },
+          { minParticipants: 45 },
+          { minParticipants: 30 },
         ],
         facilities: [
           "Camping ground",
@@ -115,9 +112,9 @@ export const eventCategories: EventCategory[] = [
         name: "Paket B",
         duration: "3 Hari 2 Malam",
         tiers: [
-          { minParticipants: 55, price: 40000 },
-          { minParticipants: 45, price: 45000 },
-          { minParticipants: 35, price: 50000 },
+          { minParticipants: 55 },
+          { minParticipants: 45 },
+          { minParticipants: 35 },
         ],
         facilities: [
           "Camping ground",
@@ -139,11 +136,11 @@ export const eventCategories: EventCategory[] = [
         note: "Berlaku efektif per 1 Januari 2026 — berlaku untuk Paket A & B",
         items: [
           "Peserta mematuhi tata tertib di Widuri",
-          "Apabila peserta kurang dari minimal, dikenai biaya tambahan Rp 4.000/orang",
-          "Penambahan kegiatan fun games dikenakan biaya Rp 25.000/orang",
-          "Penambahan kegiatan outbound dikenakan biaya Rp 35.000/orang",
-          "Paket api unggun Rp 110.000",
-          "Jika menggunakan jasa catering dari luar Widuri, dikenai biaya tambahan Rp 1.500/porsi",
+          "Apabila peserta kurang dari minimal, dikenai biaya tambahan per orang",
+          "Penambahan kegiatan fun games dikenakan biaya tambahan per orang",
+          "Penambahan kegiatan outbound dikenakan biaya tambahan per orang",
+          "Tersedia tambahan paket api unggun",
+          "Jika menggunakan jasa catering dari luar Widuri, dikenai biaya tambahan per porsi",
           "Pesan tempat dengan DP 15%, pelunasan H-1",
         ],
       },
@@ -160,14 +157,10 @@ export const eventCategories: EventCategory[] = [
       "Dua pilihan: Paket Outbound reguler (ice breaking, fun games, susur sungai) untuk rombongan umum, atau Paket Outing Edukatif khusus SD yang memadukan permainan dengan pengenalan kearifan lokal — melukis caping, gamelan, tracking sawah, hingga membuat makanan tradisional.",
     image: outbondImage,
     accent: "navy",
-    startingPrice: 85000,
-    priceNote: "mulai Rp 85.000/peserta",
     plans: [
       {
         id: "outbound-reguler",
         name: "Paket Outbound",
-        price: 85000,
-        unit: "/peserta",
         minParticipants: 40,
         features: [
           "Ice breaking",
@@ -184,8 +177,6 @@ export const eventCategories: EventCategory[] = [
         // dengan "Paket A" milik kategori Kemah.
         id: "outbound-edukatif-sd",
         name: "Paket Outing Edukatif (SD)",
-        price: 100000,
-        unit: "/peserta",
         minParticipants: 50,
         duration: "09.00–14.00 WIB (±5 jam)",
         features: [
@@ -231,14 +222,10 @@ export const eventCategories: EventCategory[] = [
       "Paket untuk malam keakraban organisasi, kampus, maupun komunitas. Peserta menginap semalam di Widuri, lengkap dengan aula, MCK, dan penerangan.",
     image: makrabImage,
     accent: "widuri",
-    startingPrice: 30000,
-    priceNote: "mulai Rp 30.000/peserta",
     plans: [
       {
         id: "makrab-1",
         name: "Paket 1",
-        price: 30000,
-        unit: "/peserta",
         minParticipants: 40,
         features: [
           "Open space",
@@ -253,8 +240,6 @@ export const eventCategories: EventCategory[] = [
       {
         id: "makrab-2",
         name: "Paket 2",
-        price: 35000,
-        unit: "/peserta",
         minParticipants: 30,
         features: [
           "Open space",
@@ -271,11 +256,11 @@ export const eventCategories: EventCategory[] = [
       {
         items: [
           "Peserta mematuhi tata tertib di Widuri",
-          "Apabila peserta kurang dari minimal, dikenai biaya tambahan Rp 3.000/orang",
-          "Penambahan kegiatan fun games/outbound dikenakan biaya Rp 30.000/orang",
-          "Susur sungai Rp 10.000/orang",
-          "Pesan paket api unggun Rp 120.000",
-          "Jika menggunakan jasa catering dari luar, dikenai biaya tambahan Rp 1.500/porsi",
+          "Apabila peserta kurang dari minimal, dikenai biaya tambahan per orang",
+          "Penambahan kegiatan fun games/outbound dikenakan biaya tambahan per orang",
+          "Tersedia tambahan kegiatan susur sungai",
+          "Tersedia tambahan paket api unggun",
+          "Jika menggunakan jasa catering dari luar, dikenai biaya tambahan per porsi",
           "Pemesanan tempat dianggap resmi setelah pembayaran uang muka 15%",
           "Pelunasan H-2",
         ],
@@ -293,14 +278,10 @@ export const eventCategories: EventCategory[] = [
       "Versi tanpa menginap dari acara keakraban, berlangsung 8 jam di siang hari. Cocok untuk rapat kerja, gathering kantor, atau acara sekolah yang tidak perlu bermalam.",
     image: sikrabImage,
     accent: "widuri",
-    startingPrice: 20000,
-    priceNote: "mulai Rp 20.000/peserta",
     plans: [
       {
         id: "sikrab-1",
         name: "Paket 1",
-        price: 20000,
-        unit: "/peserta",
         minParticipants: 40,
         duration: "8 jam",
         features: [
@@ -315,8 +296,6 @@ export const eventCategories: EventCategory[] = [
       {
         id: "sikrab-2",
         name: "Paket 2",
-        price: 25000,
-        unit: "/peserta",
         minParticipants: 35,
         duration: "8 jam",
         features: [
@@ -332,8 +311,6 @@ export const eventCategories: EventCategory[] = [
       {
         id: "sikrab-3",
         name: "Paket 3",
-        price: 45000,
-        unit: "/peserta",
         minParticipants: 40,
         duration: "08.00 – 16.00",
         features: [
@@ -349,8 +326,6 @@ export const eventCategories: EventCategory[] = [
       {
         id: "sikrab-4",
         name: "Paket 4",
-        price: 85000,
-        unit: "/peserta",
         minParticipants: 35,
         duration: "08.00 – 16.00",
         features: [
@@ -372,10 +347,10 @@ export const eventCategories: EventCategory[] = [
         label: "Ketentuan Paket 1 & 2",
         items: [
           "Peserta mematuhi tata tertib di Widuri",
-          "Apabila peserta kurang dari minimal, dikenai biaya tambahan Rp 3.000/orang",
-          "Penambahan kegiatan fun games/outbound dikenakan biaya Rp 30.000/orang",
-          "Penambahan kegiatan susur sungai dikenakan biaya Rp 10.000/orang",
-          "Jika menggunakan jasa catering dari luar, dikenai biaya tambahan Rp 1.500/porsi",
+          "Apabila peserta kurang dari minimal, dikenai biaya tambahan per orang",
+          "Penambahan kegiatan fun games/outbound dikenakan biaya tambahan per orang",
+          "Penambahan kegiatan susur sungai dikenakan biaya tambahan per orang",
+          "Jika menggunakan jasa catering dari luar, dikenai biaya tambahan per porsi",
           "Pemesanan dianggap resmi setelah pembayaran uang muka 15%",
           "Pelunasan H-2",
         ],
@@ -384,9 +359,9 @@ export const eventCategories: EventCategory[] = [
         label: "Ketentuan Paket 3 & 4",
         items: [
           "Peserta mematuhi tata tertib di Widuri",
-          "Apabila peserta kurang dari minimal, dikenai biaya tambahan Rp 3.000/orang",
+          "Apabila peserta kurang dari minimal, dikenai biaya tambahan per orang",
           "Pemesanan tempat dianggap resmi setelah pembayaran uang muka 15%",
-          "Jika menggunakan jasa catering dari luar, dikenai biaya tambahan Rp 1.500/porsi",
+          "Jika menggunakan jasa catering dari luar, dikenai biaya tambahan per porsi",
           "Pelunasan H-2",
         ],
       },
@@ -403,22 +378,16 @@ export const eventCategories: EventCategory[] = [
       "Area terbuka tepi embung dengan latar alam untuk resepsi maupun prosesi pernikahan outdoor, sudah beberapa kali dipakai untuk acara nyata di Widuri.",
     image: pernikahanImage,
     accent: "gold",
-    startingPrice: 3000000,
-    priceNote: "mulai Rp 3.000.000",
     plans: [
       {
         id: "wedding-a",
         name: "Paket A",
-        price: 3000000,
-        unit: "",
         minParticipants: 0,
         features: ["Open space", "Aula", "MCK", "Areal parkir"],
       },
       {
         id: "wedding-b",
         name: "Paket B",
-        price: 3500000,
-        unit: "",
         minParticipants: 0,
         features: [
           "Open space",
@@ -431,8 +400,6 @@ export const eventCategories: EventCategory[] = [
       {
         id: "wedding-c",
         name: "Paket C",
-        price: 4000000,
-        unit: "",
         minParticipants: 0,
         features: [
           "Open space",
@@ -456,10 +423,3 @@ export function buildWhatsAppLink(categoryName: string, planName?: string) {
   return `https://wa.me/${primaryWhatsApp}?text=${encodeURIComponent(text)}`;
 }
 
-export function formatRupiah(value: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(value);
-}

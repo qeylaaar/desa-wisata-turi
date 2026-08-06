@@ -16,7 +16,6 @@ import {
 import {
   eventCategories,
   buildWhatsAppLink,
-  formatRupiah,
   type EventCategory,
   type Accent,
 } from "../data/eventPackages";
@@ -180,16 +179,6 @@ function FeaturePlanGrid({ category }: { category: EventCategory }) {
         >
           <h4 className="font-display font-bold text-xl">{plan.name}</h4>
 
-          <p className={`font-display font-extrabold text-3xl mt-3 ${style.textAccent}`}>
-            {formatRupiah(plan.price)}
-            {plan.unit && (
-              <span className="text-sm font-sans font-medium text-ink-500">
-                {" "}
-                {plan.unit}
-              </span>
-            )}
-          </p>
-
           {(plan.minParticipants > 0 || plan.duration) && (
             <div className="flex flex-wrap gap-2 mt-4">
               {plan.minParticipants > 0 && (
@@ -239,6 +228,8 @@ function CampingSection({ category }: { category: EventCategory }) {
 
   if (!plan) return null;
 
+  const minPeserta = Math.min(...plan.tiers.map((t) => t.minParticipants));
+
   return (
     <div className="mt-10">
       <div className="flex gap-3">
@@ -262,19 +253,23 @@ function CampingSection({ category }: { category: EventCategory }) {
 
       <div className="grid lg:grid-cols-5 gap-8 mt-8">
         <div className="lg:col-span-2 grid grid-cols-1 gap-3">
-          {plan.tiers.map((tier) => (
-            <div
-              key={tier.minParticipants}
-              className={`rounded-2xl border ${style.border} bg-white p-5`}
-            >
-              <p className={`font-display font-extrabold text-2xl ${style.textAccent}`}>
-                {formatRupiah(tier.price)}
-              </p>
-              <p className="text-xs text-ink-500 mt-1">
-                /orang &middot; min {tier.minParticipants} peserta
-              </p>
-            </div>
-          ))}
+          <div className={`rounded-2xl border ${style.border} bg-white p-5`}>
+            <p className="text-xs uppercase tracking-wide text-ink-500">
+              Durasi
+            </p>
+            <p className={`font-display font-extrabold text-2xl mt-1 ${style.textAccent}`}>
+              {plan.duration}
+            </p>
+          </div>
+
+          <div className={`rounded-2xl border ${style.border} bg-white p-5`}>
+            <p className="text-xs uppercase tracking-wide text-ink-500">
+              Jumlah peserta
+            </p>
+            <p className={`font-display font-extrabold text-2xl mt-1 ${style.textAccent}`}>
+              Min {minPeserta} orang
+            </p>
+          </div>
         </div>
 
         <div className="lg:col-span-3 rounded-2xl bg-white border border-cream-300 p-7">
@@ -311,7 +306,7 @@ export default function Packages() {
           </h2>
 
           <p className="text-ink-600 mt-5 max-w-2xl mx-auto">
-            Daftar harga &amp; syarat resmi langsung dari pengelola Widuri.
+            Daftar paket &amp; ketentuan resmi langsung dari pengelola Widuri.
             Pilih kategori acara di bawah untuk lihat paket, fasilitas, dan
             ketentuannya.
           </p>
@@ -365,9 +360,6 @@ export default function Packages() {
                 </span>
                 <h3 className="text-3xl font-bold mt-4">{active.name}</h3>
                 <p className="text-ink-600 mt-3 leading-7">{active.description}</p>
-                <p className={`mt-4 font-display font-bold text-lg ${style.textAccent}`}>
-                  {active.priceNote}
-                </p>
               </div>
             </div>
 
